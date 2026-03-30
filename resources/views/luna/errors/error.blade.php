@@ -15,13 +15,13 @@
                     @if(!$url)
                         <div class="btn">
                             <a href="javascript:history.back(-1);">
-                                <span>{{ __('dujiaoka.callback') }}</span>
+                                <span>{{ __('lelexiao.callback') }}</span>
                             </a>
                         </div>
                     @else
                         <div class="btn">
                             <a href="{{ $url }}">
-                                <span>{{ __('dujiaoka.callback') }}</span>
+                                <span>{{ __('lelexiao.callback') }}</span>
                             </a>
                         </div>
                     @endif

@@ -91,15 +91,15 @@ class OrderController extends AdminController
                     $q->where('created_at', '>=', $start)
                         ->where('created_at', '<=', $end);
                 })->datetime();
-                $filter->scope(admin_trans('dujiaoka.trashed'))->onlyTrashed();
+                $filter->scope(admin_trans('lelexiao.trashed'))->onlyTrashed();
             });
             $grid->actions(function (Grid\Displayers\Actions $actions) {
-                if (request('_scope_') == admin_trans('dujiaoka.trashed')) {
+                if (request('_scope_') == admin_trans('lelexiao.trashed')) {
                     $actions->append(new Restore(OrderModel::class));
                 }
             });
             $grid->batchActions(function (Grid\Tools\BatchActions $batch) {
-                if (request('_scope_') == admin_trans('dujiaoka.trashed')) {
+                if (request('_scope_') == admin_trans('lelexiao.trashed')) {
                     $batch->add(new BatchRestore(OrderModel::class));
                 }
             });

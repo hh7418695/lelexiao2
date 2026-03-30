@@ -106,7 +106,7 @@
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
             </div>
             <div class="modal-body">
-                {!! dujiaoka_config_get('notice') !!}
+                {!! lelexiao_config_get('notice') !!}
             </div>
         </div>
     </div>

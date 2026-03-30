@@ -66,7 +66,7 @@
                                 <label for="validationCustom01">{{ __('hyper.searchOrder_email') }}</label>
                                 <input type="email" class="form-control" name="email" required  placeholder="{{ __('hyper.searchOrder_input_email') }}">
                             </div>
-                            @if(dujiaoka_config_get('is_open_search_pwd', \App\Models\BaseModel::STATUS_CLOSE) == \App\Models\BaseModel::STATUS_OPEN)
+                            @if(lelexiao_config_get('is_open_search_pwd', \App\Models\BaseModel::STATUS_CLOSE) == \App\Models\BaseModel::STATUS_OPEN)
                             <div class="form-group mb-3">
                                 {{-- 查询密码 --}}
                                 <label for="validationCustom01">{{ __('hyper.searchOrder_search_password') }}</label>

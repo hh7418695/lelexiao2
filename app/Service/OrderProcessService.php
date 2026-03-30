@@ -325,7 +325,7 @@ class OrderProcessService
                 $this->couponService->retDecr($this->coupon->coupon);
             }
             // 将订单加入队列 x分钟后过期
-            $expiredOrderDate = dujiaoka_config_get('order_expire_time', 5);
+            $expiredOrderDate = lelexiao_config_get('order_expire_time', 5);
             OrderExpired::dispatch($order->order_sn)->delay(Carbon::now()->addMinutes($expiredOrderDate));
             return $order;
         } catch (\Exception $exception) {
@@ -351,16 +351,16 @@ class OrderProcessService
             // 得到订单详情
             $order = $this->orderService->detailOrderSN($orderSN);
             if (!$order) {
-                throw new \Exception(__('dujiaoka.prompt.order_does_not_exist'));
+                throw new \Exception(__('lelexiao.prompt.order_does_not_exist'));
             }
             // 订单已经处理
             if ($order->status == Order::STATUS_COMPLETED) {
-                throw new \Exception(__('dujiaoka.prompt.order_status_completed'));
+                throw new \Exception(__('lelexiao.prompt.order_status_completed'));
             }
             $bccomp = bccomp($order->actual_price, $actualPrice, 2);
             // 金额不一致
             if ($bccomp != 0) {
-                throw new \Exception(__('dujiaoka.prompt.order_inconsistent_amounts'));
+                throw new \Exception(__('lelexiao.prompt.order_inconsistent_amounts'));
             }
             $order->actual_price = $actualPrice;
             $order->trade_no = $tradeNo;
@@ -375,19 +375,19 @@ class OrderProcessService
             $this->goodsService->salesVolumeIncr($order->goods_id, $order->buy_amount);
             DB::commit();
             // 如果开启了server酱
-            if (dujiaoka_config_get('is_open_server_jiang', 0) == BaseModel::STATUS_OPEN) {
+            if (lelexiao_config_get('is_open_server_jiang', 0) == BaseModel::STATUS_OPEN) {
                 ServerJiang::dispatch($order);
             }
             // 如果开启了TG推送
-            if (dujiaoka_config_get('is_open_telegram_push', 0) == BaseModel::STATUS_OPEN) {
+            if (lelexiao_config_get('is_open_telegram_push', 0) == BaseModel::STATUS_OPEN) {
                 TelegramPush::dispatch($order);
             }
             // 如果开启了Bark推送
-            if (dujiaoka_config_get('is_open_bark_push', 0) == BaseModel::STATUS_OPEN) {
+            if (lelexiao_config_get('is_open_bark_push', 0) == BaseModel::STATUS_OPEN) {
                 BarkPush::dispatch($order);
             }
             // 如果开启了企业微信Bot推送
-            if (dujiaoka_config_get('is_open_qywxbot_push', 0) == BaseModel::STATUS_OPEN) {
+            if (lelexiao_config_get('is_open_qywxbot_push', 0) == BaseModel::STATUS_OPEN) {
                 WorkWeiXinPush::dispatch($order);
             }
             // 回调事件
@@ -418,8 +418,8 @@ class OrderProcessService
         $mailData = [
             'created_at' => $order->create_at,
             'product_name' => $order->goods->gd_name,
-            'webname' => dujiaoka_config_get('text_logo', '独角数卡'),
-            'weburl' => config('app.url') ?? 'http://dujiaoka.com',
+            'webname' => lelexiao_config_get('text_logo', '乐乐消'),
+            'weburl' => config('app.url') ?? 'http://localhost',
             'ord_info' => str_replace(PHP_EOL, '<br/>', $order->info),
             'ord_title' => $order->title,
             'order_id' => $order->order_sn,
@@ -429,7 +429,7 @@ class OrderProcessService
         ];
         $tpl = $this->emailtplService->detailByToken('manual_send_manage_mail');
         $mailBody = replace_mail_tpl($tpl, $mailData);
-        $manageMail = dujiaoka_config_get('manage_email', '');
+        $manageMail = lelexiao_config_get('manage_email', '');
         // 邮件发送
         MailSend::dispatch($manageMail, $mailBody['tpl_name'], $mailBody['tpl_content']);
         return $order;
@@ -448,7 +448,7 @@ class OrderProcessService
         $carmis = $this->carmisService->withGoodsByAmountAndStatusUnsold($order->goods_id, $order->buy_amount);
         // 实际可使用的库存已经少于购买数量了
         if (count($carmis) != $order->buy_amount) {
-            $order->info = __('dujiaoka.prompt.order_carmis_insufficient_quantity_available');
+            $order->info = __('lelexiao.prompt.order_carmis_insufficient_quantity_available');
             $order->status = Order::STATUS_ABNORMAL;
             $order->save();
             return $order;
@@ -464,8 +464,8 @@ class OrderProcessService
         $mailData = [
             'created_at' => $order->create_at,
             'product_name' => $order->goods->gd_name,
-            'webname' => dujiaoka_config_get('text_logo', '独角数卡'),
-            'weburl' => config('app.url') ?? 'http://dujiaoka.com',
+            'webname' => lelexiao_config_get('text_logo', '乐乐消'),
+            'weburl' => config('app.url') ?? 'http://localhost',
             'ord_info' => implode('<br/>', $carmisInfo),
             'ord_title' => $order->title,
             'order_id' => $order->order_sn,

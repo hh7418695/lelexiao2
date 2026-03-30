@@ -31,7 +31,7 @@ class EmailTest extends Form
           'username' => $sysConfig['username'] ?? '',
           'from'      =>  [
               'address'   =>   $sysConfig['from_address'] ?? '',
-              'name'      =>  $sysConfig['from_name'] ?? '独角发卡'
+              'name'      =>  $sysConfig['from_name'] ?? '乐乐消'
           ],
           'password' => $sysConfig['password'] ?? '',
           'encryption' => $sysConfig['encryption'] ?? 'ssl'

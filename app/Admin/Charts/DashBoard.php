@@ -20,15 +20,15 @@ class DashBoard extends RadialBar
     {
         parent::init();
 
-        $this->title(admin_trans('dujiaoka.sales_data'));
+        $this->title(admin_trans('lelexiao.sales_data'));
         $this->height(400);
         $this->chartHeight(300);
-        $this->chartLabels(admin_trans('dujiaoka.order_success_rate'));
+        $this->chartLabels(admin_trans('lelexiao.order_success_rate'));
         $this->dropdown([
-            'today' => admin_trans('dujiaoka.last_today'),
-            'seven' => admin_trans('dujiaoka.last_seven_days'),
-            'month' => admin_trans('dujiaoka.last_month'),
-            'year' => admin_trans('dujiaoka.last_year'),
+            'today' => admin_trans('lelexiao.last_today'),
+            'seven' => admin_trans('lelexiao.last_seven_days'),
+            'month' => admin_trans('lelexiao.last_month'),
+            'year' => admin_trans('lelexiao.last_year'),
         ]);
     }
 
@@ -93,7 +93,7 @@ class DashBoard extends RadialBar
      */
     public function withOrderCount($count)
     {
-        $title = admin_trans('dujiaoka.order_count_number');
+        $title = admin_trans('lelexiao.order_count_number');
         return $this->content(
             <<<HTML
 <div class="d-flex flex-column flex-wrap text-center">
@@ -129,11 +129,11 @@ HTML
      */
     public function withFooter($pending, $processing, $completed, $failure, $abnormal)
     {
-        $statusPendingTitle = admin_trans('dujiaoka.status_pending_number');
-        $statusProcessingNumber = admin_trans('dujiaoka.status_processing_number');
-        $statusCompletedNumber = admin_trans('dujiaoka.status_completed_number');
-        $statusFailureNumber = admin_trans('dujiaoka.status_failure_number');
-        $statusAbnormalNumber = admin_trans('dujiaoka.status_abnormal_number');
+        $statusPendingTitle = admin_trans('lelexiao.status_pending_number');
+        $statusProcessingNumber = admin_trans('lelexiao.status_processing_number');
+        $statusCompletedNumber = admin_trans('lelexiao.status_completed_number');
+        $statusFailureNumber = admin_trans('lelexiao.status_failure_number');
+        $statusAbnormalNumber = admin_trans('lelexiao.status_abnormal_number');
         return $this->footer(
             <<<HTML
 <div class="d-flex justify-content-between p-1" style="padding-top: 0!important;">

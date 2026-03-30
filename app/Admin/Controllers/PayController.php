@@ -40,15 +40,15 @@ class PayController extends AdminController
                 $filter->equal('id');
                 $filter->equal('pay_check');
                 $filter->like('pay_name');
-                $filter->scope(admin_trans('dujiaoka.trashed'))->onlyTrashed();
+                $filter->scope(admin_trans('lelexiao.trashed'))->onlyTrashed();
             });
             $grid->actions(function (Grid\Displayers\Actions $actions) {
-                if (request('_scope_') == admin_trans('dujiaoka.trashed')) {
+                if (request('_scope_') == admin_trans('lelexiao.trashed')) {
                     $actions->append(new Restore(PayModel::class));
                 }
             });
             $grid->batchActions(function (Grid\Tools\BatchActions $batch) {
-                if (request('_scope_') == admin_trans('dujiaoka.trashed')) {
+                if (request('_scope_') == admin_trans('lelexiao.trashed')) {
                     $batch->add(new BatchRestore(PayModel::class));
                 }
             });
@@ -88,9 +88,9 @@ class PayController extends AdminController
             });
             $show->field('is_open')->as(function ($isOpen) {
                 if ($isOpen == PayModel::STATUS_OPEN) {
-                    return admin_trans('dujiaoka.status_open');
+                    return admin_trans('lelexiao.status_open');
                 } else {
-                    return admin_trans('dujiaoka.status_close');
+                    return admin_trans('lelexiao.status_close');
                 }
             });
             $show->field('created_at');

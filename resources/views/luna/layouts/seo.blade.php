@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <title>{{ isset($page_title) ? $page_title : '' }} | {{ dujiaoka_config_get('title') }}</title>
+    <title>{{ isset($page_title) ? $page_title : '' }} | {{ lelexiao_config_get('title') }}</title>
     <meta name="keywords" content="{{ $gd_keywords }}">
     <meta name="description" content="{{ $gd_description }}">
     <meta property="og:type" content="article">

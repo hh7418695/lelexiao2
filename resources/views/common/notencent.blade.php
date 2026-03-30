@@ -2,7 +2,7 @@
 <html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
-    <title>{{ __('dujiaoka.equipment.please_use_a_browser_to_open') }}</title>
+    <title>{{ __('lelexiao.equipment.please_use_a_browser_to_open') }}</title>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
     <meta content="yes" name="apple-mobile-web-app-capable">
     <meta content="black" name="apple-mobile-web-app-status-bar-style">
@@ -38,15 +38,15 @@
 <body>
 
 <div class="top-bar-guidance">
-    <p>{{ __('dujiaoka.equipment.click_on_the_upper_right_corner') }}<img src="/assets/common/images/3dian.png" class="icon-safari">{{ __('dujiaoka.equipment.open_the_browser') }}</p>
-    <p>{{ __('dujiaoka.equipment.apple_device') }}<img src="/assets/common/images/iphone.png" class="icon-safari">{{ __('dujiaoka.equipment.android_device') }}<img src="/assets/common/images/android.png" class="icon-safari">↗↗↗</p>
+    <p>{{ __('lelexiao.equipment.click_on_the_upper_right_corner') }}<img src="/assets/common/images/3dian.png" class="icon-safari">{{ __('lelexiao.equipment.open_the_browser') }}</p>
+    <p>{{ __('lelexiao.equipment.apple_device') }}<img src="/assets/common/images/iphone.png" class="icon-safari">{{ __('lelexiao.equipment.android_device') }}<img src="/assets/common/images/android.png" class="icon-safari">↗↗↗</p>
 </div>
 
 <div id="contens">
     <p><br/><br/></p>
-    <p>1.{{ __('dujiaoka.equipment.does_not_support_wechat_or_qq_access') }}</p>
+    <p>1.{{ __('lelexiao.equipment.does_not_support_wechat_or_qq_access') }}</p>
     <p><br/></p>
-    <p>2.{{ __('dujiaoka.equipment.please_follow_the_prompts_to_open') }}</p>
+    <p>2.{{ __('lelexiao.equipment.please_follow_the_prompts_to_open') }}</p>
 </div>
 
 <p><br/><br/></p>
@@ -55,7 +55,7 @@
 </div>
 <p><br/></p>
 <div class="app-download-tip">
-    <span class="guidance-desc">{{ __('dujiaoka.equipment.open_browser_tips') }}</span>
+    <span class="guidance-desc">{{ __('lelexiao.equipment.open_browser_tips') }}</span>
 </div>
 </body>
 </html>

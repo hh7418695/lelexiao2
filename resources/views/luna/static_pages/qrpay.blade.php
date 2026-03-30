@@ -22,29 +22,29 @@
                             <path d="M10.24 473.088h1003.52v61.44H10.24z" fill="#3C8CE7" p-id="1952"
                                   data-spm-anchor-id="a313x.7781069.0.i12" class="selected"></path>
                         </svg>
-                        {{ __('dujiaoka.scan_qrcode_to_pay') }}
+                        {{ __('lelexiao.scan_qrcode_to_pay') }}
                     </div>
 
                     <div class="layui-card-body">
                         <div class="product-info">
                             <p style="color: #3C8CE7 ;font-size: 18px;font-weight: 700; text-align: center;margin: 20px 0">
-                                {{ __('dujiaoka.payment_method') }}：[{{ $payname }}
-                                ], {{ __('dujiaoka.pay_order_expiration_date_prompt', ['min' => dujiaoka_config_get('order_expire_time', 5)]) }}
+                                {{ __('lelexiao.payment_method') }}：[{{ $payname }}
+                                ], {{ __('lelexiao.pay_order_expiration_date_prompt', ['min' => lelexiao_config_get('order_expire_time', 5)]) }}
                             </p>
                         </div>
 
                         <div
                             style="text-align: center; border: 3px solid #3C8CE7 ;border-radius: 10px;width: 300px;margin: 0 auto;padding-top: 10px;@if(!Agent::isMobile())padding-bottom: 20px;@endif">
                             <p class="product-pay-price" style="font-size: 16px;color: #737373;">
-                                {{ __('dujiaoka.amount_to_be_paid') }}
-                                : {{ __('dujiaoka.money_symbol') }}{{ $actual_price }}
+                                {{ __('lelexiao.amount_to_be_paid') }}
+                                : {{ __('lelexiao.money_symbol') }}{{ $actual_price }}
                             </p>
                             <img
                                 src="data:image/png;base64,{!! base64_encode(QrCode::format('png')->size(200)->generate($qr_code)) !!}"
                                 alt="">
                             @if(Agent::isMobile() && isset($jump_payuri))
                                 <p class="btn" style="margin-bottom: 20px"><a
-                                        href="{{ $jump_payuri }}">{{ __('dujiaoka.open_the_app_to_pay') }}</a></p>
+                                        href="{{ $jump_payuri }}">{{ __('lelexiao.open_the_app_to_pay') }}</a></p>
                             @endif
                         </div>
 
@@ -82,7 +82,7 @@
             success : function (res) {
                 if (res.code === 400001) {
                     window.clearTimeout(timer);
-                    layer.alert("{{ __('dujiaoka.prompt.order_is_expired') }}", {
+                    layer.alert("{{ __('lelexiao.prompt.order_is_expired') }}", {
                         icon: 2
                     }, function () {
                         window.location.href = '/'
@@ -91,7 +91,7 @@
                 }
                 if (res.code === 200) {
                     window.clearTimeout(timer);
-                    layer.alert("{{ __('dujiaoka.prompt.payment_successful') }}", {
+                    layer.alert("{{ __('lelexiao.prompt.payment_successful') }}", {
                         icon    : 1,
                         closeBtn: 0
                     }, function () {

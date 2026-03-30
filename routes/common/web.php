@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 
-Route::group(['middleware' => ['dujiaoka.boot'],'namespace' => 'Home'], function () {
+Route::group(['middleware' => ['lelexiao.boot'],'namespace' => 'Home'], function () {
     // 首页
     Route::get('/', 'HomeController@index');
     // 极验效验

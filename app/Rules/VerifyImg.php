@@ -26,7 +26,7 @@ class VerifyImg implements Rule
      */
     public function passes($attribute, $value)
     {
-        if (dujiaoka_config_get('is_open_img_code') == BaseModel::STATUS_OPEN && !captcha_check($value)) {
+        if (lelexiao_config_get('is_open_img_code') == BaseModel::STATUS_OPEN && !captcha_check($value)) {
             return false;
         }
         return true;
@@ -39,6 +39,6 @@ class VerifyImg implements Rule
      */
     public function message()
     {
-        return __('dujiaoka.prompt.image_verify_code_error');
+        return __('lelexiao.prompt.image_verify_code_error');
     }
 }

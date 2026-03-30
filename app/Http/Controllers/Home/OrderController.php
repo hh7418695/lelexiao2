@@ -85,15 +85,18 @@ class OrderController extends BaseController
      */
     private function queueCookie(string $orderSN) : void
     {
-        // 设置订单cookie
-        $cookies = Cookie::get('dujiaoka_orders');
-        if (empty($cookies)) {
-            Cookie::queue('dujiaoka_orders', json_encode([$orderSN]));
-        } else {
-            $cookies = json_decode($cookies, true);
-            array_push($cookies, $orderSN);
-            Cookie::queue('dujiaoka_orders', json_encode($cookies));
+        $cookies = Cookie::get('lelexiao_orders');
+        $orderSNS = json_decode((string) $cookies, true);
+
+        if (! is_array($orderSNS)) {
+            $orderSNS = [];
         }
+
+        array_unshift($orderSNS, $orderSN);
+        $orderSNS = array_values(array_unique($orderSNS));
+        $orderSNS = array_slice($orderSNS, 0, 5);
+
+        Cookie::queue('lelexiao_orders', json_encode($orderSNS), 60 * 24 * 30);
     }
 
     /**
@@ -107,12 +110,12 @@ class OrderController extends BaseController
     {
         $order = $this->orderService->detailOrderSN($orderSN);
         if (empty($order)) {
-            return $this->err(__('dujiaoka.prompt.order_does_not_exist'));
+            return $this->err(__('lelexiao.prompt.order_does_not_exist'));
         }
         if ($order->status == Order::STATUS_EXPIRED) {
-            return $this->err(__('dujiaoka.prompt.order_is_expired'));
+            return $this->err(__('lelexiao.prompt.order_is_expired'));
         }
-        return $this->render('static_pages/bill', $order, __('dujiaoka.page-title.bill'));
+        return $this->render('static_pages/bill', $order, __('lelexiao.page-title.bill'));
     }
 
 
@@ -152,9 +155,9 @@ class OrderController extends BaseController
         $order = $this->orderService->detailOrderSN($orderSN);
         // 订单不存在或者已经过期
         if (!$order) {
-            return $this->err(__('dujiaoka.prompt.order_does_not_exist'));
+            return $this->err(__('lelexiao.prompt.order_does_not_exist'));
         }
-        return $this->render('static_pages/orderinfo', ['orders' => [$order]], __('dujiaoka.page-title.order-detail'));
+        return $this->render('static_pages/orderinfo', ['orders' => [$order]], __('lelexiao.page-title.order-detail'));
     }
 
     /**
@@ -181,17 +184,17 @@ class OrderController extends BaseController
         if (
             !$request->has('email') ||
             (
-                dujiaoka_config_get('is_open_search_pwd', \App\Models\BaseModel::STATUS_CLOSE) == \App\Models\BaseModel::STATUS_OPEN &&
+                lelexiao_config_get('is_open_search_pwd', \App\Models\BaseModel::STATUS_CLOSE) == \App\Models\BaseModel::STATUS_OPEN &&
                 !$request->has('search_pwd')
             )
         ) {
-            return $this->err(__('dujiaoka.prompt.server_illegal_request'));
+            return $this->err(__('lelexiao.prompt.server_illegal_request'));
         }
         $orders = $this->orderService->withEmailAndPassword($request->input('email'), $request->input('search_pwd',''));
         if (!$orders) {
-            return $this->err(__('dujiaoka.prompt.no_related_order_found'));
+            return $this->err(__('lelexiao.prompt.no_related_order_found'));
         }
-        return $this->render('static_pages/orderinfo', ['orders' => $orders], __('dujiaoka.page-title.order-detail'));
+        return $this->render('static_pages/orderinfo', ['orders' => $orders], __('lelexiao.page-title.order-detail'));
     }
 
     /**
@@ -202,13 +205,18 @@ class OrderController extends BaseController
      */
     public function searchOrderByBrowser(Request $request)
     {
-        $cookies = Cookie::get('dujiaoka_orders');
+        $cookies = Cookie::get('lelexiao_orders');
         if (empty($cookies)) {
-            return $this->err(__('dujiaoka.prompt.no_related_order_found_for_cache'));
+            return $this->err(__('lelexiao.prompt.no_related_order_found_for_cache'));
         }
         $orderSNS = json_decode($cookies, true);
+        if (! is_array($orderSNS) || empty($orderSNS)) {
+            return $this->err(__('lelexiao.prompt.no_related_order_found_for_cache'));
+        }
+
+        $orderSNS = array_slice(array_values(array_unique($orderSNS)), 0, 5);
         $orders = $this->orderService->byOrderSNS($orderSNS);
-        return $this->render('static_pages/orderinfo', ['orders' => $orders], __('dujiaoka.page-title.order-detail'));
+        return $this->render('static_pages/orderinfo', ['orders' => $orders], __('lelexiao.page-title.order-detail'));
     }
 
     /**
@@ -220,7 +228,7 @@ class OrderController extends BaseController
      */
     public function orderSearch(Request $request)
     {
-        return $this->render('static_pages/searchOrder', [], __('dujiaoka.page-title.order-search'));
+        return $this->render('static_pages/searchOrder', [], __('lelexiao.page-title.order-search'));
     }
 
 }

@@ -10,7 +10,7 @@
             $("#{{ $captchaid }}").closest('form').submit(function(e) {
                 var validate = captchaObj.getValidate();
                 if (!validate) {
-                    layer.msg('{{ __('dujiaoka.please_complete_the_behavior_verification_correctly')}}', {
+                    layer.msg('{{ __('lelexiao.please_complete_the_behavior_verification_correctly')}}', {
                         icon: 5
                     })
                     e.preventDefault();
@@ -21,7 +21,7 @@
             captchaObj.onReady(function() {
                 $("#wait-{{ $captchaid }}")[0].className = "hide";
             });
-            captchaObj.onSuccess(function () {$('#GeetestCaptcha').attr("placeholder",'{{ __('dujiaoka.success_behavior_verification') }}')})
+            captchaObj.onSuccess(function () {$('#GeetestCaptcha').attr("placeholder",'{{ __('lelexiao.success_behavior_verification') }}')})
             if ('{{ $product }}' == 'popup') {
                 //captchaObj.bindOn($('#{{ $captchaid }}').closest('form').find(':submit'));
                 captchaObj.appendTo("#{{ $captchaid }}");
@@ -38,7 +38,7 @@
                     product: "{{ 'popup' }}",
                     offline: !data.success,
                     new_captcha: data.new_captcha,
-                    lang: '{{ dujiaoka_config_get('language') ?? 'zh_CN' }}',
+                    lang: '{{ lelexiao_config_get('language') ?? 'zh_CN' }}',
                     http: '{{ (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://" }}' + '://'
                 }, handlerEmbed);
             }

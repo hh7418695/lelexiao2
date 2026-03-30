@@ -51,9 +51,9 @@ class Handler extends ExceptionHandler
     public function render($request, Exception $exception)
     {
         if ($exception instanceof AppException) {
-            $layout = dujiaoka_config_get('template', 'layui');
+            $layout = lelexiao_config_get('template', 'layui');
             $tplPath = $layout . '/errors/error';
-            return view($tplPath, ['title' => __('dujiaoka.error_title'), 'content' => $exception->getMessage(), 'url' => ""]);
+            return view($tplPath, ['title' => __('lelexiao.error_title'), 'content' => $exception->getMessage(), 'url' => ""]);
         }
         return parent::render($request, $exception);
     }

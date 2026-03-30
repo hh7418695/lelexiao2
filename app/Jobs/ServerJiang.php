@@ -50,7 +50,7 @@ class ServerJiang implements ShouldQueue
     public function handle()
     {
         $postdata = http_build_query([
-            'text' => __('dujiaoka.prompt.new_order_push') . ":{$this->order['ord_title']}",
+            'text' => __('lelexiao.prompt.new_order_push') . ":{$this->order['ord_title']}",
             'desp' => "
 - ". __('order.fields.title') ."：{$this->order->title}
 - ". __('order.fields.order_sn') ."：{$this->order->order_sn}
@@ -62,11 +62,13 @@ class ServerJiang implements ShouldQueue
             'http' => [
                 'method'  => 'POST',
                 'header'  => 'Content-type: application/x-www-form-urlencoded',
-                'content' => $postdata
+                'content' => $postdata,
+                'timeout' => 8,
+                'ignore_errors' => true,
             ]
         ];
         $context  = stream_context_create($opts);
-        $apiToken = dujiaoka_config_get('server_jiang_token');
+        $apiToken = lelexiao_config_get('server_jiang_token');
         file_get_contents('https://sctapi.ftqq.com/' . $apiToken . '.send', false, $context);
     }
 }

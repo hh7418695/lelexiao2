@@ -72,7 +72,7 @@
                                         @endif
                                         <span class="small-tips tips-blue">{{__('goods.fields.in_stock')}}({{ $in_stock }})</span>
                                         @if($buy_limit_num > 0)
-                                            <span class="small-tips tips-red"> {{__('dujiaoka.purchase_limit')}}({{ $buy_limit_num }})</span>
+                                            <span class="small-tips tips-red"> {{__('lelexiao.purchase_limit')}}({{ $buy_limit_num }})</span>
                                         @endif
                                     </span>
                                 </div>
@@ -208,7 +208,7 @@
                                         @endif
                                     @endforeach
                                 @endif
-                                @if(dujiaoka_config_get('is_open_search_pwd') == \App\Models\Goods::STATUS_OPEN)
+                                @if(lelexiao_config_get('is_open_search_pwd') == \App\Models\Goods::STATUS_OPEN)
                                     <div class="entry">
                                         <span class="l-msg">{{ __('luna.buy_pass') }}：</span>
                                         <label class="input">
@@ -218,7 +218,7 @@
                                         </label>
                                     </div>
                                 @endif
-                                @if(dujiaoka_config_get('is_open_img_code') == \App\Models\Goods::STATUS_OPEN)
+                                @if(lelexiao_config_get('is_open_img_code') == \App\Models\Goods::STATUS_OPEN)
                                     <div class="entry code">
                                         <span class="l-msg">{{ __('luna.buy_code') }}：</span>
                                         <label class="input">
@@ -235,9 +235,9 @@
                                         </script>
                                     </div>
                                 @endif
-                                @if(dujiaoka_config_get('is_open_geetest') == \App\Models\Goods::STATUS_OPEN)
+                                @if(lelexiao_config_get('is_open_geetest') == \App\Models\Goods::STATUS_OPEN)
                                     <div class="entry code">
-                                        <span class="l-msg">{{ __('dujiaoka.behavior_verification') }}：</span>
+                                        <span class="l-msg">{{ __('lelexiao.behavior_verification') }}：</span>
                                         <span id="geetest-captcha"></span>
                                         <span id="wait-geetest-captcha"
                                               class="show">{{ __('luna.buy_loading_verification') }}</span>
@@ -257,7 +257,7 @@
                         </div>
                         <div class="layui-col-sm12 buy" style="text-align: center">
                             <button lay-submit lay-filter="postOrder">
-                                <span>{{ __('dujiaoka.order_now') }}</span>
+                                <span>{{ __('lelexiao.order_now') }}</span>
                             </button>
                         </div>
                     </form>
@@ -346,11 +346,11 @@
             var form = layui.form;
             form.verify({
                 order_number: function (value, item) {
-                    if (value == 0) return "{{ __('dujiaoka.prompt.by_amount_not_null') }}"
-                    if (value > stock) return "{{ __('dujiaoka.prompt.inventory_shortage') }}"
+                    if (value == 0) return "{{ __('lelexiao.prompt.by_amount_not_null') }}"
+                    if (value > stock) return "{{ __('lelexiao.prompt.inventory_shortage') }}"
                 }
             })
-            @if(dujiaoka_config_get('is_open_geetest') == \App\Models\Goods::STATUS_OPEN )
+            @if(lelexiao_config_get('is_open_geetest') == \App\Models\Goods::STATUS_OPEN )
                 !function (url) {
                 var handlerEmbed = function (captchaObj) {
                     form.on('submit(postOrder)', function (data) {
@@ -392,7 +392,7 @@
             @endif
             form.on('submit(postOrder)', function (data) {
                 if (data.field.payway == null) {
-                    layer.msg("{{ __('dujiaoka.prompt.please_select_mode_of_payment') }}", {
+                    layer.msg("{{ __('lelexiao.prompt.please_select_mode_of_payment') }}", {
                         icon: 5
                     })
                     return false; //阻止表单跳转。如果需要表单跳转，去掉这段即可。

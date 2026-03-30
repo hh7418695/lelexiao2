@@ -69,7 +69,7 @@
                         <input data-toggle="touchspin" type="text" name="by_amount" value="1" data-bts-max="999">
                     </div>
                 </div>
-                @if(dujiaoka_config_get('is_open_search_pwd') == \App\Models\Goods::STATUS_OPEN)
+                @if(lelexiao_config_get('is_open_search_pwd') == \App\Models\Goods::STATUS_OPEN)
                 <div class="form-group">
                     {{-- 查询密码 --}}
                     <div class="buy-title">{{ __('hyper.buy_search_password') }}</div>
@@ -93,7 +93,7 @@
                         </div>
                     @endforeach
                 @endif
-                @if(dujiaoka_config_get('is_open_geetest') == \App\Models\Goods::STATUS_OPEN )
+                @if(lelexiao_config_get('is_open_geetest') == \App\Models\Goods::STATUS_OPEN )
                     <div class="form-group">
                         {{-- 极验证 --}}
                         <div class="buy-title">{{ __('hyper.buy_behavior_verification') }}</div>
@@ -101,7 +101,7 @@
                         <p id="wait-geetest-captcha" class="show">loading...</p>
                     </div>
                 @endif
-                @if(dujiaoka_config_get('is_open_img_code') == \App\Models\Goods::STATUS_OPEN)
+                @if(lelexiao_config_get('is_open_img_code') == \App\Models\Goods::STATUS_OPEN)
                     {{-- 图形验证码 --}}
                     <div class="form-group">
                         <div class="buy-title">{{ __('hyper.buy_verify_code') }}</div>
@@ -195,14 +195,14 @@
             return false;
         }
         @endif
-        @if(dujiaoka_config_get('is_open_search_pwd') == \App\Models\Goods::STATUS_OPEN)
+        @if(lelexiao_config_get('is_open_search_pwd') == \App\Models\Goods::STATUS_OPEN)
         if($("input[name='search_pwd']").val() == 0){
             {{-- 查询密码不能为空 --}}
             $.NotificationApp.send("{{ __('hyper.buy_warning') }}","{{ __('hyper.buy_empty_query_password') }}","top-center","rgba(0,0,0,0.2)","info");
             return false;
         }
         @endif
-        @if(dujiaoka_config_get('is_open_img_code') == \App\Models\Goods::STATUS_OPEN)
+        @if(lelexiao_config_get('is_open_img_code') == \App\Models\Goods::STATUS_OPEN)
         if($("input[name='img_verify_code']").val() == ''){
             {{-- 验证码不能为空 --}}
             $.NotificationApp.send("{{ __('hyper.buy_warning') }}","{{ __('hyper.buy_empty_captcha') }}","top-center","rgba(0,0,0,0.2)","info");
@@ -256,7 +256,7 @@
         });
     });
 </script>
-@if(dujiaoka_config_get('is_open_geetest') == \App\Models\Goods::STATUS_OPEN )
+@if(lelexiao_config_get('is_open_geetest') == \App\Models\Goods::STATUS_OPEN )
 <script src="https://static.geetest.com/static/tools/gt.js"></script>
 <script>
     var geetest = function(url) {
@@ -272,7 +272,7 @@
             captchaObj.onReady(function() {
                 $("#wait-geetest-captcha")[0].className = "d-none";
             });
-            captchaObj.onSuccess(function () {$('#geetest-captcha').attr("placeholder",'{{ __('dujiaoka.success_behavior_verification') }}')})
+            captchaObj.onSuccess(function () {$('#geetest-captcha').attr("placeholder",'{{ __('lelexiao.success_behavior_verification') }}')})
 
             captchaObj.appendTo("#geetest-captcha");
         };
@@ -288,7 +288,7 @@
                     product: "popup",
                     offline: !data.success,
                     new_captcha: data.new_captcha,
-                    lang: '{{ dujiaoka_config_get('language') ?? 'zh_CN' }}',
+                    lang: '{{ lelexiao_config_get('language') ?? 'zh_CN' }}',
                     http: '{{ (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://" }}' + '://'
                 }, handlerEmbed);
             }

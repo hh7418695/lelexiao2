@@ -60,12 +60,15 @@ class WorkWeiXinPush implements ShouldQueue
     public function handle()
     {
         $goodInfo = $this->goodsService->detail($this->order->goods_id);
-        $client = new Client();
-        $apiUrl = 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key='. dujiaoka_config_get('qywxbot_key');
+        $client = new Client([
+            'timeout' => 8,
+            'connect_timeout' => 5,
+        ]);
+        $apiUrl = 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key='. lelexiao_config_get('qywxbot_key');
 		$params = [
 			"msgtype"=>"markdown",
 			"markdown"=>[
-				"content"=>__('dujiaoka.prompt.new_order_push').'(<font color="warning">'.$this->order->actual_price."</font>元)\n"
+				"content"=>__('lelexiao.prompt.new_order_push').'(<font color="warning">'.$this->order->actual_price."</font>元)\n"
 				.'>'.__('order.fields.order_id') .': <font color="comment">'.$this->order->id."</font>\n"
 				.'>'.__('order.fields.order_sn') .': <font color="comment">'.$this->order->order_sn."</font>\n"
 				.'>'.__('order.fields.pay_id') .': <font color="comment">'.$this->order->pay->pay_name."</font>\n"

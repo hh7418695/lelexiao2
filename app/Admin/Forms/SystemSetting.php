@@ -4,8 +4,6 @@ namespace App\Admin\Forms;
 
 use App\Models\BaseModel;
 use Dcat\Admin\Widgets\Form;
-use Illuminate\Support\Facades\Cache;
-
 class SystemSetting extends Form
 {
     /**
@@ -17,7 +15,7 @@ class SystemSetting extends Form
      */
     public function handle(array $input)
     {
-        Cache::put('system-setting', $input);
+        lelexiao_system_config_store($input);
         return $this
 				->response()
 				->success(admin_trans('system-setting.rule_messages.save_system_setting_success'));
@@ -35,10 +33,10 @@ class SystemSetting extends Form
             $this->text('keywords', admin_trans('system-setting.fields.keywords'));
             $this->textarea('description', admin_trans('system-setting.fields.description'));
             $this->select('template', admin_trans('system-setting.fields.template'))
-                ->options(config('dujiaoka.templates'))
+                ->options(config('lelexiao.templates'))
                 ->required();
             $this->select('language', admin_trans('system-setting.fields.language'))
-                ->options(config('dujiaoka.language'))
+                ->options(config('lelexiao.language'))
                 ->required();
             $this->text('manage_email', admin_trans('system-setting.fields.manage_email'));
             $this->number('order_expire_time', admin_trans('system-setting.fields.order_expire_time'))
@@ -89,14 +87,14 @@ class SystemSetting extends Form
             $this->switch('is_open_geetest', admin_trans('system-setting.fields.is_open_geetest'))->default(BaseModel::STATUS_CLOSE);
         });
         $this->confirm(
-            admin_trans('dujiaoka.warning_title'),
+            admin_trans('lelexiao.warning_title'),
             admin_trans('system-setting.rule_messages.change_reboot_php_worker')
         );
     }
 
     public function default()
     {
-        return Cache::get('system-setting');
+        return lelexiao_system_config_all();
     }
 
 }

@@ -69,7 +69,7 @@ class CoinbaseController extends PayController
                         }
                         return redirect()->away($payment_url);
                     } catch (\Exception $e) {
-                        throw new RuleValidationException(__('dujiaoka.prompt.abnormal_payment_channel') . $e->getMessage());
+                        throw new RuleValidationException(__('lelexiao.prompt.abnormal_payment_channel') . $e->getMessage());
                     }
                     break;
             }

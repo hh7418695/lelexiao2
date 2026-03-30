@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="applicable-device" content="pc,mobile">
-    <title>{{ isset($page_title) ? $page_title : '' }} | {{ dujiaoka_config_get('title') }}</title>
+    <title>{{ isset($page_title) ? $page_title : '' }} | {{ lelexiao_config_get('title') }}</title>
     <meta name="keywords" content="{{ $gd_keywords }}">
     <meta name="description" content="{{ $gd_description }}">
     <meta property="og:type" content="article">

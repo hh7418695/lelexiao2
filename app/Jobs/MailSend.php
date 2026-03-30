@@ -57,18 +57,17 @@ class MailSend implements ShouldQueue
     {
         $body = $this->content;
         $title = $this->title;
-        $sysConfig = cache('system-setting');
         $mailConfig = [
-            'driver' => $sysConfig['driver'] ?? 'smtp',
-            'host' => $sysConfig['host'] ?? '',
-            'port' => $sysConfig['port'] ?? '465',
-            'username' => $sysConfig['username'] ?? '',
+            'driver' => lelexiao_config_get('driver', 'smtp'),
+            'host' => lelexiao_config_get('host', ''),
+            'port' => lelexiao_config_get('port', '465'),
+            'username' => lelexiao_config_get('username', ''),
             'from'      =>  [
-                'address'   =>   $sysConfig['from_address'] ?? '',
-                'name'      =>  $sysConfig['from_name'] ?? '独角发卡'
+                'address'   =>   lelexiao_config_get('from_address', ''),
+                'name'      =>  lelexiao_config_get('from_name', '乐乐消')
             ],
-            'password' => $sysConfig['password'] ?? '',
-            'encryption' => $sysConfig['encryption'] ?? ''
+            'password' => lelexiao_config_get('password', ''),
+            'encryption' => lelexiao_config_get('encryption', '')
         ];
         $to = $this->to;
         //  覆盖 mail 配置

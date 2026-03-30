@@ -34,12 +34,12 @@ class EmailtplController extends AdminController
                 $filter->like('tpl_token');
             });
             $grid->actions(function (Grid\Displayers\Actions $actions) {
-                if (request('_scope_') == admin_trans('dujiaoka.trashed')) {
+                if (request('_scope_') == admin_trans('lelexiao.trashed')) {
                     $actions->append(new Restore(EmailTplModel::class));
                 }
             });
             $grid->batchActions(function (Grid\Tools\BatchActions $batch) {
-                if (request('_scope_') == admin_trans('dujiaoka.trashed')) {
+                if (request('_scope_') == admin_trans('lelexiao.trashed')) {
                     $batch->add(new BatchRestore(EmailTplModel::class));
                 }
             });

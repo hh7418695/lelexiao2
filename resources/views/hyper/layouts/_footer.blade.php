@@ -4,7 +4,7 @@
         <div class="row">
             <div class="col-md-6">
                 <div class="text-md-right footer-links d-none d-md-block">
-                    {!! dujiaoka_config_get('footer') !!}
+                    {!! lelexiao_config_get('footer') !!}
                 </div>
             </div>
         </div>

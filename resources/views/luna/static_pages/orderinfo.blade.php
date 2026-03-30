@@ -61,7 +61,7 @@
                                         <li>
                                             <strong>{{ __('order.fields.actual_price') }}:</strong>
                                             <span
-                                                class="small-tips tips-green">{{ __('dujiaoka.money_symbol') }}{{ $order['actual_price'] }}</span>
+                                                class="small-tips tips-green">{{ __('lelexiao.money_symbol') }}{{ $order['actual_price'] }}</span>
                                         </li>
                                         <li><strong>{{ __('order.fields.status') }}:</strong>
 
@@ -104,7 +104,7 @@
                                                 @break
                                             @endswitch
                                         </li>
-                                        <li><strong>{{ __('dujiaoka.payment_method') }}
+                                        <li><strong>{{ __('lelexiao.payment_method') }}
                                                 :</strong> {{ $order['pay']['pay_name'] ?? ''  }}</li>
                                     </ul>
                                 </div>
@@ -128,7 +128,7 @@
                                         <button class="clipboard-but" type="button"
                                                 data-clipboard-text="{{ $info }}"
                                                 style="width: 100%;margin-top: initial;margin-bottom: 10px">
-                                            {{ __('dujiaoka.copy_text') }}
+                                            {{ __('lelexiao.copy_text') }}
                                         </button>
                                     </div>
                                 </div>
@@ -200,7 +200,7 @@
                             <div class="err_content">{{ __('luna.query_no_order_tips') }}</div>
                             <div class="btn">
                                 <a href="javascript:history.back(-1);">
-                                    <span>{{ __('dujiaoka.callback') }}</span>
+                                    <span>{{ __('lelexiao.callback') }}</span>
                                 </a>
                             </div>
                         </div>
@@ -236,10 +236,10 @@
             var layer = layui.layer //获得layer模块
             var clipboard = new ClipboardJS('.clipboard-but');
             clipboard.on('success', function (e) {
-                layer.msg("{{ __('dujiaoka.prompt.copy_text_success') }}");
+                layer.msg("{{ __('lelexiao.prompt.copy_text_success') }}");
             });
             clipboard.on('error', function (e) {
-                layer.msg("{{ __('dujiaoka.prompt.copy_text_failed') }}");
+                layer.msg("{{ __('lelexiao.prompt.copy_text_failed') }}");
             });
         });
 

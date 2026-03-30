@@ -32,15 +32,15 @@ class GoodsGroupController extends AdminController
             $grid->disableViewButton();
             $grid->filter(function (Grid\Filter $filter) {
                 $filter->equal('id');
-                $filter->scope(admin_trans('dujiaoka.trashed'))->onlyTrashed();
+                $filter->scope(admin_trans('lelexiao.trashed'))->onlyTrashed();
             });
             $grid->actions(function (Grid\Displayers\Actions $actions) {
-                if (request('_scope_') == admin_trans('dujiaoka.trashed')) {
+                if (request('_scope_') == admin_trans('lelexiao.trashed')) {
                     $actions->append(new Restore(GoodsGroupModel::class));
                 }
             });
             $grid->batchActions(function (Grid\Tools\BatchActions $batch) {
-                if (request('_scope_') == admin_trans('dujiaoka.trashed')) {
+                if (request('_scope_') == admin_trans('lelexiao.trashed')) {
                     $batch->add(new BatchRestore(GoodsGroupModel::class));
                 }
             });
@@ -61,9 +61,9 @@ class GoodsGroupController extends AdminController
             $show->field('gp_name');
             $show->field('is_open')->as(function ($isOpen) {
                 if ($isOpen == GoodsGroupModel::STATUS_OPEN) {
-                    return admin_trans('dujiaoka.status_open');
+                    return admin_trans('lelexiao.status_open');
                 } else {
-                    return admin_trans('dujiaoka.status_close');
+                    return admin_trans('lelexiao.status_close');
                 }
             });
             $show->field('ord');
@@ -83,7 +83,7 @@ class GoodsGroupController extends AdminController
             $form->display('id');
             $form->text('gp_name');
             $form->switch('is_open')->default(GoodsGroupModel::STATUS_OPEN);
-            $form->number('ord')->default(1)->help(admin_trans('dujiaoka.ord'));
+            $form->number('ord')->default(1)->help(admin_trans('lelexiao.ord'));
             $form->display('created_at');
             $form->display('updated_at');
             $form->disableViewButton();

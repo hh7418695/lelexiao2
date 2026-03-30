@@ -31,7 +31,7 @@ class EpusdtController extends PayController
             $response = $client->post($this->payGateway->merchant_pem, ['body' => json_encode($parameter)]);
             $body = json_decode($response->getBody()->getContents(), true);
             if (!isset($body['status_code']) || $body['status_code'] != 200) {
-                return $this->err(__('dujiaoka.prompt.abnormal_payment_channel') . $body['message']);
+                return $this->err(__('lelexiao.prompt.abnormal_payment_channel') . $body['message']);
             }
             return redirect()->away($body['data']['payment_url']);
         } catch (RuleValidationException $exception) {

@@ -18,8 +18,8 @@ class HomeController extends Controller
     public function index(Content $content)
     {
         return $content
-            ->header(admin_trans('dujiaoka.dashboard'))
-            ->description(admin_trans('dujiaoka.dashboard_description'))
+            ->header(admin_trans('lelexiao.dashboard'))
+            ->description(admin_trans('lelexiao.dashboard_description'))
             ->body(function (Row $row) {
                 $row->column(6, function (Column $column) {
                     $column->row(self::title());

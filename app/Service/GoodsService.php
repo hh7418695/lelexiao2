@@ -85,11 +85,11 @@ class GoodsService
     public function validatorGoodsStatus(Goods $goods): Goods
     {
         if (empty($goods)) {
-            throw new RuleValidationException(__('dujiaoka.prompt.goods_does_not_exist'));
+            throw new RuleValidationException(__('lelexiao.prompt.goods_does_not_exist'));
         }
         // 上架判断.
         if ($goods->is_open != Goods::STATUS_OPEN) {
-            throw new RuleValidationException(__('dujiaoka.prompt.the_goods_is_not_on_the_shelves'));
+            throw new RuleValidationException(__('lelexiao.prompt.the_goods_is_not_on_the_shelves'));
         }
         return $goods;
     }

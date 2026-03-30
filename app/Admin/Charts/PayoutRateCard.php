@@ -22,19 +22,19 @@ class PayoutRateCard extends Donut
     {
         parent::init();
 
-        $this->labels = [admin_trans('dujiaoka.payment_successful_number'), admin_trans('dujiaoka.unpaid_number')];
+        $this->labels = [admin_trans('lelexiao.payment_successful_number'), admin_trans('lelexiao.unpaid_number')];
         $color = Admin::color();
         $colors = [$color->primary(), $color->alpha('blue2', 0.5)];
 
-        $this->title(admin_trans('dujiaoka.payment_chart'));
+        $this->title(admin_trans('lelexiao.payment_chart'));
         $this->chartLabels($this->labels);
         // 设置图表颜色
         $this->chartColors($colors);
         $this->dropdown([
-            'seven' => admin_trans('dujiaoka.last_seven_days'),
-            'today' => admin_trans('dujiaoka.last_today'),
-            'month' => admin_trans('dujiaoka.last_month'),
-            'year' => admin_trans('dujiaoka.last_year'),
+            'seven' => admin_trans('lelexiao.last_seven_days'),
+            'today' => admin_trans('lelexiao.last_today'),
+            'month' => admin_trans('lelexiao.last_month'),
+            'year' => admin_trans('lelexiao.last_year'),
         ]);
     }
 

@@ -11,7 +11,7 @@ return [
     | login page.
     |
     */
-    'name' => '乐乐消小游戏财务管理系统',
+    'name' => '乐乐消管理系统',
 
     /*
     |--------------------------------------------------------------------------
@@ -22,7 +22,7 @@ return [
     | `img` tag, eg '<img src="http://logo-url" alt="Admin logo">'.
     |
     */
-    'logo' => '<img src="/vendor/dujiaoka-admin/images/logo.jpg" width="35"> &nbsp;管理端',
+    'logo' => '<img src="/vendor/dcat-admin/images/logo.png" width="35"> &nbsp;管理端',
 
     /*
     |--------------------------------------------------------------------------
@@ -34,7 +34,7 @@ return [
     | '<img src="http://logo-url" alt="Admin logo">'.
     |
     */
-    'logo-mini' => '<img src="/vendor/dujiaoka-admin/images/logo.jpg">',
+    'logo-mini' => '<img src="/vendor/dcat-admin/images/logo.png">',
 
     /*
      |--------------------------------------------------------------------------
@@ -88,7 +88,7 @@ return [
     | Html title for all pages.
     |
     */
-    'title' => '乐乐消小游戏财务管理系统 - 后台控制中心',
+    'title' => '乐乐消管理系统 - 后台控制中心',
 
     /*
     |--------------------------------------------------------------------------

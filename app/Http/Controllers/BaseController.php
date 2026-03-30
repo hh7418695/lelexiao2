@@ -18,8 +18,11 @@ class BaseController extends Controller
      */
     protected function render(string $tpl, $data = [], string $pageTitle = '')
     {
-        $layout = dujiaoka_config_get('template', 'unicorn');
+        $layout = lelexiao_config_get('template', 'unicorn');
         $tplPath = $layout . '/' .$tpl;
+        if (! view()->exists($tplPath)) {
+            $tplPath = 'unicorn/' . $tpl;
+        }
         return view($tplPath, $data)->with('page_title', $pageTitle);
     }
 
@@ -33,10 +36,13 @@ class BaseController extends Controller
      */
     protected function err(string $content, $jumpUri = '')
     {
-        $layout = dujiaoka_config_get('template', 'unicorn');
+        $layout = lelexiao_config_get('template', 'unicorn');
         $tplPath = $layout . '/errors/error';
-        return view($tplPath, ['title' => __('dujiaoka.error_title'), 'content' => $content, 'url' => $jumpUri])
-            ->with('page_title', __('dujiaoka.error_title'));
+        if (! view()->exists($tplPath)) {
+            $tplPath = 'unicorn/errors/error';
+        }
+        return view($tplPath, ['title' => __('lelexiao.error_title'), 'content' => $content, 'url' => $jumpUri])
+            ->with('page_title', __('lelexiao.error_title'));
     }
 
 }

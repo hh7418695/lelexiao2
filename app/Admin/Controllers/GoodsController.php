@@ -62,18 +62,18 @@ class GoodsController extends AdminController
                 $filter->like('gd_name');
                 $filter->equal('type')->select(GoodsModel::getGoodsTypeMap());
                 $filter->equal('group_id')->select(GoodsGroupModel::query()->pluck('gp_name', 'id'));
-                $filter->scope(admin_trans('dujiaoka.trashed'))->onlyTrashed();
+                $filter->scope(admin_trans('lelexiao.trashed'))->onlyTrashed();
                 $filter->equal('coupon.coupons_id', admin_trans('goods.fields.coupon_id'))->select(
                     Coupon::query()->pluck('coupon', 'id')
                 );
             });
             $grid->actions(function (Grid\Displayers\Actions $actions) {
-                if (request('_scope_') == admin_trans('dujiaoka.trashed')) {
+                if (request('_scope_') == admin_trans('lelexiao.trashed')) {
                     $actions->append(new Restore(GoodsModel::class));
                 }
             });
             $grid->batchActions(function (Grid\Tools\BatchActions $batch) {
-                if (request('_scope_') == admin_trans('dujiaoka.trashed')) {
+                if (request('_scope_') == admin_trans('lelexiao.trashed')) {
                     $batch->add(new BatchRestore(GoodsModel::class));
                 }
             });
@@ -109,9 +109,9 @@ class GoodsController extends AdminController
             });
             $show->field('is_open')->as(function ($isOpen) {
                 if ($isOpen == GoodsGroupModel::STATUS_OPEN) {
-                    return admin_trans('dujiaoka.status_open');
+                    return admin_trans('lelexiao.status_open');
                 } else {
-                    return admin_trans('dujiaoka.status_close');
+                    return admin_trans('lelexiao.status_close');
                 }
             });
             $show->wholesale_price_cnf()->unescape()->as(function ($wholesalePriceCnf) {
@@ -153,7 +153,7 @@ class GoodsController extends AdminController
             $form->textarea('other_ipu_cnf')->help(admin_trans('goods.helps.other_ipu_cnf'));
             $form->textarea('wholesale_price_cnf')->help(admin_trans('goods.helps.wholesale_price_cnf'));
             $form->textarea('api_hook');
-            $form->number('ord')->default(1)->help(admin_trans('dujiaoka.ord'));
+            $form->number('ord')->default(1)->help(admin_trans('lelexiao.ord'));
             $form->switch('is_open')->default(GoodsModel::STATUS_OPEN);
         });
     }

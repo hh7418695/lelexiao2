@@ -60,7 +60,7 @@ class TelegramPush implements ShouldQueue
     public function handle()
     {
         $goodInfo = $this->goodsService->detail($this->order->goods_id);
-        $formatText = '*'. __('dujiaoka.prompt.new_order_push').'('.$this->order->actual_price.'元)*%0A'
+        $formatText = '*'. __('lelexiao.prompt.new_order_push').'('.$this->order->actual_price.'元)*%0A'
         . __('order.fields.order_id') .': `'.$this->order->id.'`%0A'
         . __('order.fields.order_sn') .': `'.$this->order->order_sn.'`%0A'
         . __('order.fields.pay_id') .': `'.$this->order->pay->pay_name.'`%0A'
@@ -71,11 +71,12 @@ class TelegramPush implements ShouldQueue
         . __('goods.fields.in_stock') .': `'.$goodInfo->in_stock.'`%0A'
         . __('order.fields.order_created') .': '.$this->order->created_at;
         $client = new Client([
-            'timeout' => 30,
+            'timeout' => 8,
+            'connect_timeout' => 5,
             'proxy'=> ''
         ]);
-        $apiUrl = 'https://api.telegram.org/bot' . dujiaoka_config_get('telegram_bot_token') .
-            '/sendMessage?chat_id=' . dujiaoka_config_get('telegram_userid') . '&parse_mode=Markdown&text='.$formatText;
+        $apiUrl = 'https://api.telegram.org/bot' . lelexiao_config_get('telegram_bot_token') .
+            '/sendMessage?chat_id=' . lelexiao_config_get('telegram_userid') . '&parse_mode=Markdown&text='.$formatText;
         $client->post($apiUrl);
     }
 }

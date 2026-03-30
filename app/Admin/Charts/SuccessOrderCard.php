@@ -22,11 +22,11 @@ class SuccessOrderCard extends Line
     {
         parent::init();
 
-        $this->title(admin_trans('dujiaoka.status_completed_number'));
+        $this->title(admin_trans('lelexiao.status_completed_number'));
         $this->dropdown([
-            'seven' => admin_trans('dujiaoka.last_seven_days'),
-            'today' => admin_trans('dujiaoka.last_today'),
-            'month' => admin_trans('dujiaoka.last_month'),
+            'seven' => admin_trans('lelexiao.last_seven_days'),
+            'today' => admin_trans('lelexiao.last_today'),
+            'month' => admin_trans('lelexiao.last_month'),
         ]);
     }
 

@@ -22,13 +22,13 @@
                                 d="M802.816 937.984H221.184l-40.96-40.96V126.976l40.96-40.96h346.112l26.624 10.24 137.216 117.76 98.304 79.872 15.36 31.744v571.392l-41.984 40.96z m-540.672-81.92h500.736V345.088L677.888 276.48 550.912 167.936H262.144v688.128z"
                                 fill="#3C8CE7" p-id="1613" data-spm-anchor-id="a313x.7781069.0.i0" class=""></path>
                         </svg>
-                        {{ __('dujiaoka.confirm_order') }}
+                        {{ __('lelexiao.confirm_order') }}
                     </div>
 
                     <div class="layui-card-body">
                         <div class="product-info">
                             <p style="color: #3C8CE7 ;font-size: 18px;font-weight: 700; text-align: center;margin: 20px 0">
-                                {{ __('dujiaoka.warning_title') }}{{ __('dujiaoka.date_to_expired_order', ['min' => dujiaoka_config_get('order_expire_time', 5)]) }}
+                                {{ __('lelexiao.warning_title') }}{{ __('lelexiao.date_to_expired_order', ['min' => lelexiao_config_get('order_expire_time', 5)]) }}
                             </p>
                         </div>
                         <table class="layui-table" lay-skin="nob">
@@ -51,7 +51,7 @@
                                 <td style="text-align: right">{{ __('order.fields.goods_price') }}：</td>
                                 <td>
                                     <span
-                                        class="small-tips tips-green noML">{{ __('dujiaoka.money_symbol') }}{{ $goods_price }}</span>
+                                        class="small-tips tips-green noML">{{ __('lelexiao.money_symbol') }}{{ $goods_price }}</span>
                                 </td>
                             </tr>
                             <tr>
@@ -66,7 +66,7 @@
                                 <tr>
                                     <td style="text-align: right">{{ __('order.fields.coupon_discount_price') }}：</td>
                                     <td><span
-                                            class="small-tips tips-green noML">{{ __('dujiaoka.money_symbol') }}{{ $coupon_discount_price }}</span>
+                                            class="small-tips tips-green noML">{{ __('lelexiao.money_symbol') }}{{ $coupon_discount_price }}</span>
                                     </td>
                                 </tr>
                             @endif
@@ -75,7 +75,7 @@
                                     <td style="text-align: right">{{ __('order.fields.wholesale_discount_price') }}：
                                     </td>
                                     <td><span
-                                            class="small-tips tips-green noML">{{ __('dujiaoka.money_symbol') }}{{ $wholesale_discount_price }}</span>
+                                            class="small-tips tips-green noML">{{ __('lelexiao.money_symbol') }}{{ $wholesale_discount_price }}</span>
                                     </td>
                                 </tr>
                             @endif
@@ -83,12 +83,12 @@
                                 <td style="text-align: right">{{ __('order.fields.actual_price') }}：</td>
                                 <td>
                                     <span
-                                        class="small-tips tips-green noML">{{ __('dujiaoka.money_symbol') }}{{ $actual_price }}</span>
+                                        class="small-tips tips-green noML">{{ __('lelexiao.money_symbol') }}{{ $actual_price }}</span>
                                 </td>
 
                             </tr>
                             <tr>
-                                <td style="text-align: right">{{ __('dujiaoka.email') }}：</td>
+                                <td style="text-align: right">{{ __('lelexiao.email') }}：</td>
                                 <td>{{ $email }}</td>
                             </tr>
                             @if($info)
@@ -103,19 +103,19 @@
                                     }
                                 @endphp
                                 <tr>
-                                    <td style="text-align: right">{{ __('dujiaoka.order_information') }}:</td>
+                                    <td style="text-align: right">{{ __('lelexiao.order_information') }}:</td>
                                     <td><p>{{ $info }}</p></td>
                                 </tr>
                             @endif
                             <tr>
-                                <td style="text-align: right">{{ __('dujiaoka.payment_method') }}：</td>
+                                <td style="text-align: right">{{ __('lelexiao.payment_method') }}：</td>
                                 <td>{{ $pay['pay_name'] }}</td>
                             </tr>
                             </tbody>
                         </table>
                         <p class="btn" style="text-align: center">
                             <a href="{{ url('pay-gateway', ['handle' => urlencode($pay['pay_handleroute']),'payway' => $pay['pay_check'], 'orderSN' => $order_sn]) }}">
-                                {{ __('dujiaoka.pay_immediately') }}
+                                {{ __('lelexiao.pay_immediately') }}
                             </a>
                         </p>
                     </div>

@@ -5,7 +5,7 @@ namespace App\Http\Middleware;
 use App\Providers\AppServiceProvider;
 use Closure;
 
-class DujiaoSystem
+class LelexiaoSystem
 {
     /**
      * Handle an incoming request.
@@ -16,16 +16,16 @@ class DujiaoSystem
      */
     public function handle($request, Closure $next)
     {
-        // 检测https
         if ($request->getScheme() == 'https') {
             $httpsConfig = [
-                'https' => true
+                'https' => true,
             ];
             config([
-                'admin'  =>  array_merge(config('admin'), $httpsConfig)
+                'admin' => array_merge(config('admin'), $httpsConfig),
             ]);
             (new AppServiceProvider(app()))->register();
         }
+
         return $next($request);
     }
 }

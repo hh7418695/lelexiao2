@@ -33,7 +33,7 @@ if (! function_exists('replace_mail_tpl')) {
 }
 
 
-if (! function_exists('dujiaoka_config_get')) {
+if (! function_exists('lelexiao_config_get')) {
 
     /**
      * 系统配置获取
@@ -43,10 +43,69 @@ if (! function_exists('dujiaoka_config_get')) {
      * @return mixed|null
 
      */
-    function dujiaoka_config_get(string $key, $default = null)
+    function lelexiao_config_get(string $key, $default = null)
     {
-       $sysConfig = Cache::get('system-setting');
-       return $sysConfig[$key] ?? $default;
+        static $sysConfig;
+
+        if ($sysConfig === null) {
+            $sysConfig = lelexiao_system_config_all();
+        }
+
+        return $sysConfig[$key] ?? $default;
+    }
+}
+
+if (! function_exists('lelexiao_system_config_all')) {
+
+    function lelexiao_system_config_all(): array
+    {
+        try {
+            $sysConfig = Cache::get('system-setting');
+            if (is_array($sysConfig) && ! empty($sysConfig)) {
+                return $sysConfig;
+            }
+        } catch (\Throwable $exception) {
+            // 缓存不可用时回退到本地文件
+        }
+
+        $configPath = lelexiao_system_config_path();
+        if (! is_file($configPath)) {
+            return [];
+        }
+
+        $content = @file_get_contents($configPath);
+        if ($content === false) {
+            return [];
+        }
+
+        $decoded = json_decode($content, true);
+
+        return is_array($decoded) ? $decoded : [];
+    }
+}
+
+if (! function_exists('lelexiao_system_config_store')) {
+
+    function lelexiao_system_config_store(array $config): void
+    {
+        try {
+            Cache::forever('system-setting', $config);
+        } catch (\Throwable $exception) {
+            // 缓存不可用时只写本地文件
+        }
+
+        @file_put_contents(
+            lelexiao_system_config_path(),
+            json_encode($config, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)
+        );
+    }
+}
+
+if (! function_exists('lelexiao_system_config_path')) {
+
+    function lelexiao_system_config_path(): string
+    {
+        return storage_path('app/system-setting.json');
     }
 }
 

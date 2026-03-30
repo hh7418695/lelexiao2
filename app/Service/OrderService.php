@@ -56,28 +56,28 @@ class OrderService
             'by_amount' => ['required', 'integer', 'min:1'],
             'img_verify_code' => [new VerifyImg()],
         ], [
-            'by_amount.required' =>  __('dujiaoka.prompt.buy_amount_format_error'),
-            'by_amount.integer' =>  __('dujiaoka.prompt.buy_amount_format_error'),
-            'by_amount.min' =>  __('dujiaoka.prompt.buy_amount_format_error'),
-            'payway.required' =>  __('dujiaoka.prompt.please_select_mode_of_payment'),
-            'payway.integer' =>  __('dujiaoka.prompt.please_select_mode_of_payment'),
-            'email.required' =>  __('dujiaoka.prompt.email_format_error'),
-            'email.email' =>  __('dujiaoka.prompt.email_format_error'),
-            'gid.required' =>  __('dujiaoka.prompt.goods_does_not_exist'),
+            'by_amount.required' =>  __('lelexiao.prompt.buy_amount_format_error'),
+            'by_amount.integer' =>  __('lelexiao.prompt.buy_amount_format_error'),
+            'by_amount.min' =>  __('lelexiao.prompt.buy_amount_format_error'),
+            'payway.required' =>  __('lelexiao.prompt.please_select_mode_of_payment'),
+            'payway.integer' =>  __('lelexiao.prompt.please_select_mode_of_payment'),
+            'email.required' =>  __('lelexiao.prompt.email_format_error'),
+            'email.email' =>  __('lelexiao.prompt.email_format_error'),
+            'gid.required' =>  __('lelexiao.prompt.goods_does_not_exist'),
         ]);
         if ($validator->fails()) {
             throw new RuleValidationException($validator->errors()->first());
         }
         // 极验验证
         if (
-            dujiaoka_config_get('is_open_geetest') == BaseModel::STATUS_OPEN
+            lelexiao_config_get('is_open_geetest') == BaseModel::STATUS_OPEN
             &&
             !Validator::make($request->all(),
                 ['geetest_challenge' => 'geetest',],
-                [ 'geetest' => __('dujiaoka.prompt.geetest_validate_fail')])
+                [ 'geetest' => __('lelexiao.prompt.geetest_validate_fail')])
 
         ) {
-            throw new RuleValidationException(__('dujiaoka.prompt.geetest_validate_fail'));
+            throw new RuleValidationException(__('lelexiao.prompt.geetest_validate_fail'));
         }
     }
 
@@ -96,11 +96,11 @@ class OrderService
         $this->goodsService->validatorGoodsStatus($goods);
         // 如果有限购
         if ($goods->buy_limit_num > 0 && $request->input('by_amount') > $goods->buy_limit_num) {
-            throw new RuleValidationException(__('dujiaoka.prompt.purchase_limit_exceeded'));
+            throw new RuleValidationException(__('lelexiao.prompt.purchase_limit_exceeded'));
         }
         // 库存不足
         if ($request->input('by_amount') > $goods->in_stock) {
-            throw new RuleValidationException(__('dujiaoka.prompt.inventory_shortage'));
+            throw new RuleValidationException(__('lelexiao.prompt.inventory_shortage'));
         }
         return $goods;
     }
@@ -120,7 +120,7 @@ class OrderService
             ->where('is_loop', true)
             ->count();
         if($carmis > 0 && $request->input('by_amount') > 1){
-            throw new RuleValidationException(__('dujiaoka.prompt.loop_carmis_limit'));
+            throw new RuleValidationException(__('lelexiao.prompt.loop_carmis_limit'));
         }
         return $carmis;
     }
@@ -141,11 +141,11 @@ class OrderService
             $coupon = $this->couponService->withHasGoods($request->input('coupon_code'), $request->input('gid'));
             // 此商品没有这个优惠码
             if (empty($coupon)) {
-                throw new RuleValidationException(__('dujiaoka.prompt.coupon_does_not_exist'));
+                throw new RuleValidationException(__('lelexiao.prompt.coupon_does_not_exist'));
             }
             // 剩余次数不足
             if ($coupon->ret <= 0) {
-                throw new RuleValidationException(__('dujiaoka.prompt.coupon_lack_of_available_opportunities'));
+                throw new RuleValidationException(__('lelexiao.prompt.coupon_lack_of_available_opportunities'));
             }
             return $coupon;
         }
@@ -170,7 +170,7 @@ class OrderService
             $formatIpt = format_charge_input($goods->other_ipu_cnf);
             foreach ($formatIpt as $item) {
                 if ($item['rule'] && !$request->filled($item['field'])) {
-                    $errMessage = $item['desc'] . __('dujiaoka.prompt.can_not_be_empty');
+                    $errMessage = $item['desc'] . __('lelexiao.prompt.can_not_be_empty');
                     throw new RuleValidationException($errMessage);
                 }
                 $otherIpt .= $item['desc'].':'.$request->input($item['field']) . PHP_EOL;

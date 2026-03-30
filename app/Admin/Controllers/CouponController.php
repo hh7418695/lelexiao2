@@ -34,12 +34,12 @@ class CouponController extends AdminController
             $grid->column('created_at');
             $grid->column('updated_at')->sortable();
             $grid->actions(function (Grid\Displayers\Actions $actions) {
-                if (request('_scope_') == admin_trans('dujiaoka.trashed')) {
+                if (request('_scope_') == admin_trans('lelexiao.trashed')) {
                     $actions->append(new Restore(CouponModel::class));
                 }
             });
             $grid->batchActions(function (Grid\Tools\BatchActions $batch) {
-                if (request('_scope_') == admin_trans('dujiaoka.trashed')) {
+                if (request('_scope_') == admin_trans('lelexiao.trashed')) {
                     $batch->add(new BatchRestore(CouponModel::class));
                 }
             });
@@ -48,7 +48,7 @@ class CouponController extends AdminController
                 $filter->equal('goods.goods_id', admin_trans('coupon.fields.goods_id'))->select(
                     Goods::query()->pluck('gd_name', 'id')
                 );
-                $filter->scope(admin_trans('dujiaoka.trashed'))->onlyTrashed();
+                $filter->scope(admin_trans('lelexiao.trashed'))->onlyTrashed();
             });
         });
     }
@@ -74,9 +74,9 @@ class CouponController extends AdminController
             });
             $show->field('is_open')->as(function ($isOPen) {
                 if ($isOPen == CouponModel::STATUS_OPEN) {
-                    return admin_trans('dujiaoka.status_open');
+                    return admin_trans('lelexiao.status_open');
                 } else {
-                    return admin_trans('dujiaoka.status_close');
+                    return admin_trans('lelexiao.status_close');
                 }
             });
             $show->field('coupon');

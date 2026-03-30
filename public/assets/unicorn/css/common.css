@@ -4,6 +4,7 @@
     url('../fonts/iconfont.woff?t=1631608872177') format('woff'),
     url('../fonts/iconfont.ttf?t=1631608872177') format('truetype');
 }
+
 .ali-icon {
     font-family: "iconfont" !important;
     font-style: normal;
@@ -14,53 +15,20 @@
 .fl {
     float: left;
 }
+
 .fr {
     float: right;
 }
 
-/* 页面装载 */
 .page-wrapper {
     background-color: #fff;
 }
 
-.header-top {
-    background-color: #f1f1f1;
-    border-bottom: 1px solid #dadada;
-    -webkit-box-shadow: 0 -1px 3px rgb(0 0 0 / 3%) inset;
-    box-shadow: 0 -1px 3px rgb(0 0 0 / 3%) inset;
-    font-size: 14px;
-}
-
-.header-top-right-btns {
-    float: right;
-    text-align: center;
-    font-size: 0;
-}
-
-.header-top-right-btns .btn-group>button {
-    padding: 8px 10px;
-    margin: 0;
-    text-align: center;
-    color: #999;
-    font-size: 14px;
-    border-right: 1px solid #e3e3e3;
-    border-left: 1px solid transparent;
-}
-
-.btn-group>button:hover {
-    color: #e84c3d;
-    background-color: #fafafa;
-    border-right-color: #e3e3e3;
-}
-
-.header-top-right-btns .btn-group:last-child>button {
-    border-right-color: transparent;
-}
-
 .header {
-    padding: 20px 0;
-    border-bottom: 1px solid #eaeaea;
-    background: #fff;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(11, 35, 53, 0.08);
+    background: rgba(250, 248, 243, 0.92);
+    backdrop-filter: blur(10px);
 }
 
 .logo img {
@@ -68,5 +36,187 @@
 }
 
 .footer {
-    background-color:transparent;
+    background: transparent;
+}
+
+body {
+    color: #14212b;
+    background:
+        radial-gradient(circle at top, rgba(214, 227, 214, 0.45), transparent 30%),
+        linear-gradient(180deg, #f7f4ee 0%, #fffdf8 45%, #f4efe6 100%);
+}
+
+.brand-lockup {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.brand-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f2f3a;
+}
+
+.brand-subtitle {
+    font-size: 0.72rem;
+    color: #5f6f79;
+}
+
+.navbar-light .navbar-brand {
+    text-decoration: none;
+}
+
+.navbar-light .navbar-nav .nav-link {
+    color: #28424c;
+    font-weight: 600;
+}
+
+.navbar-light .navbar-nav .nav-link.active,
+.navbar-light .navbar-nav .nav-link:hover {
+    color: #10252d;
+}
+
+.catalog-search {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.catalog-search-label {
+    font-size: 0.8rem;
+    color: #5e6d76;
+    white-space: nowrap;
+}
+
+.catalog-search input {
+    min-width: 220px;
+    border-radius: 999px;
+}
+
+.catalog-search .btn {
+    border-radius: 999px;
+}
+
+.footer-meta {
+    display: inline-flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    color: #55656f;
+}
+
+.footer-meta strong {
+    color: #10252d;
+}
+
+.nav-shortcut {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.nav-shortcut-copy {
+    font-size: 0.82rem;
+    color: #60717a;
+}
+
+.footer-shell {
+    display: grid;
+    gap: 16px;
+    padding: 18px 0 8px;
+}
+
+.footer-lead {
+    display: grid;
+    gap: 6px;
+    text-align: center;
+    color: #5c6971;
+}
+
+.footer-lead strong {
+    color: #10252d;
+    font-size: 1.05rem;
+}
+
+.footer-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.footer-actions a {
+    color: #20414a;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media (max-width: 991px) {
+    .header {
+        padding: 10px 0;
+    }
+
+    .brand-lockup {
+        max-width: calc(100% - 56px);
+    }
+
+    .brand-title {
+        font-size: 1rem;
+    }
+
+    .brand-subtitle {
+        font-size: 0.68rem;
+    }
+
+    .navbar {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .navbar-toggler {
+        border-radius: 14px;
+        border-color: rgba(16, 37, 45, 0.12);
+        background: rgba(255, 255, 255, 0.7);
+    }
+
+    .navbar-collapse {
+        margin-top: 12px;
+        padding: 14px;
+        border: 1px solid rgba(16, 37, 45, 0.08);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 14px 30px rgba(17, 32, 38, 0.06);
+    }
+
+    .navbar-nav {
+        gap: 6px;
+    }
+
+    .navbar-light .navbar-nav .nav-link {
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: #f7f5ef;
+    }
+
+    .catalog-search {
+        margin-top: 12px;
+        flex-wrap: wrap;
+    }
+
+    .catalog-search input {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .nav-shortcut {
+        margin-top: 12px;
+        flex-wrap: wrap;
+    }
+
+    .nav-shortcut-copy,
+    .catalog-search-label {
+        width: 100%;
+    }
 }

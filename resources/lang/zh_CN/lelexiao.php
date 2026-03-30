@@ -3,7 +3,7 @@
 
 return [
     'official_website' => '官网',
-    'dashboard' => '乐乐消小游戏财务管理系统',
+    'dashboard' => '乐乐消管理后台',
     'dashboard_description' => '',
     'join_qq_group' => '加入qq群',
     'join_telegram_group' => '加入tg群',
@@ -130,7 +130,7 @@ return [
         'android_device' => '安卓设备',
         'click_on_the_upper_right_corner' => '点击右上角',
         'open_the_browser' => '在 浏览器 打开',
-        'what_do_you_need_today' => '乐乐消财务管理系统内购平台',
+        'what_do_you_need_today' => '今天想找什么商品？',
         'self_promotion' => '',
     ],
 

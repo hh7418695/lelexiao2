@@ -60,15 +60,15 @@ class PayController extends BaseController
         // 订单
         $this->order = $this->orderService->detailOrderSN($orderSN);
         if (!$this->order) {
-            throw new RuleValidationException(__('dujiaoka.prompt.order_does_not_exist'));
+            throw new RuleValidationException(__('lelexiao.prompt.order_does_not_exist'));
         }
         // 订单过期
         if ($this->order->status == Order::STATUS_EXPIRED) {
-            throw new RuleValidationException(__('dujiaoka.prompt.order_is_expired'));
+            throw new RuleValidationException(__('lelexiao.prompt.order_is_expired'));
         }
         // 已经支付了
         if ($this->order->status > Order::STATUS_WAIT_PAY) {
-            throw new RuleValidationException(__('dujiaoka.prompt.order_already_paid'));
+            throw new RuleValidationException(__('lelexiao.prompt.order_already_paid'));
         }
     }
 
@@ -86,7 +86,7 @@ class PayController extends BaseController
         // 支付配置
         $this->payGateway = $this->payService->detailByCheck($payCheck);
         if (!$this->payGateway) {
-            throw new RuleValidationException(__('dujiaoka.prompt.pay_gateway_does_not_exist'));
+            throw new RuleValidationException(__('lelexiao.prompt.pay_gateway_does_not_exist'));
         }
         // 临时保存支付方式
         $this->order->pay_id = $this->payGateway->id;

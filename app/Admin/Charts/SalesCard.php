@@ -28,13 +28,13 @@ class SalesCard extends Bar
         // 卡片内容宽度
         $this->contentWidth(5, 7);
         // 标题
-        $this->title(admin_trans('dujiaoka.sales_chart'));
+        $this->title(admin_trans('lelexiao.sales_chart'));
         // 设置下拉选项
         $this->dropdown([
-            'seven' => admin_trans('dujiaoka.last_seven_days'),
-            'today' => admin_trans('dujiaoka.last_today'),
-            'month' => admin_trans('dujiaoka.last_month'),
-            'year' => admin_trans('dujiaoka.last_year'),
+            'seven' => admin_trans('lelexiao.last_seven_days'),
+            'today' => admin_trans('lelexiao.last_today'),
+            'month' => admin_trans('lelexiao.last_month'),
+            'year' => admin_trans('lelexiao.last_year'),
         ]);
         // 设置图表颜色
         $this->chartColors([
@@ -82,7 +82,7 @@ class SalesCard extends Bar
         $this->withContent($totalPrice, '', '', $startTime, $endTime);
         $this->withChart([
             [
-                'name' => admin_trans('dujiaoka.sales_chart'),
+                'name' => admin_trans('lelexiao.sales_chart'),
                 'data' => $orderGroup,
             ]
         ]);

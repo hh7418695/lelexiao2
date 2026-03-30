@@ -26,7 +26,7 @@ class SearchPwd implements Rule
      */
     public function passes($attribute, $value)
     {
-        if (dujiaoka_config_get('is_open_search_pwd') == BaseModel::STATUS_OPEN && empty($value)) {
+        if (lelexiao_config_get('is_open_search_pwd') == BaseModel::STATUS_OPEN && empty($value)) {
             return false;
         }
         return true;
@@ -39,6 +39,6 @@ class SearchPwd implements Rule
      */
     public function message()
     {
-        return __('dujiaoka.prompt.search_password_can_not_be_empty');
+        return __('lelexiao.prompt.search_password_can_not_be_empty');
     }
 }

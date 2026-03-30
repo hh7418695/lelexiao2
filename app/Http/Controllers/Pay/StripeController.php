@@ -424,7 +424,7 @@ class StripeController extends PayController
 
                     return $html;
                 } catch (\Exception $e) {
-                    throw new RuleValidationException(__('dujiaoka.prompt.abnormal_payment_channel') . $e->getMessage());
+                    throw new RuleValidationException(__('lelexiao.prompt.abnormal_payment_channel') . $e->getMessage());
                 }
                 break;
         }

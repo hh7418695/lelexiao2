@@ -44,7 +44,7 @@ class HomeController extends BaseController
     public function index(Request $request)
     {
         $goods = $this->goodsService->withGroup();
-        return $this->render('static_pages/home', ['data' => $goods], __('dujiaoka.page-title.home'));
+        return $this->render('static_pages/home', ['data' => $goods], __('lelexiao.page-title.home'));
     }
 
     /**
@@ -58,6 +58,9 @@ class HomeController extends BaseController
     {
         try {
             $goods = $this->goodsService->detail($id);
+            if (!$goods) {
+                return $this->err(__('lelexiao.prompt.goods_does_not_exist'));
+            }
             $this->goodsService->validatorGoodsStatus($goods);
             // 有没有优惠码可以展示
             if (count($goods->coupon)) {
@@ -138,8 +141,8 @@ class HomeController extends BaseController
             // db测试
             DB::connection()->select('select 1 limit 1');
             // redis测试
-            Redis::set('dujiaoka_com', 'ok');
-            Redis::get('dujiaoka_com');
+            Redis::set('lelexiao_com', 'ok');
+            Redis::get('lelexiao_com');
             // 获得文件模板
             $envExamplePath = base_path() . DIRECTORY_SEPARATOR . '.env.example';
             $envPath =  base_path() . DIRECTORY_SEPARATOR . '.env';

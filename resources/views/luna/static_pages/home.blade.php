@@ -101,7 +101,7 @@
     </script>
 
     <script>
-        let title    = "{{ __('dujiaoka.site_announcement') }}",
+        let title    = "{{ __('lelexiao.site_announcement') }}",
             goodsMsg = {!! json_encode($data) !!};
     </script>
 @endsection

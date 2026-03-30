@@ -1,6 +1,6 @@
-## 独角数卡 - Luna模板
+## 乐乐消 - Luna模板
 
-一套简洁的独角数卡模板
+一套简洁的乐乐消模板
 
 ## 特殊用法
 
@@ -37,4 +37,4 @@ _nav.blade.php位置
 
 ## 作者信息
 [Julyssn](https://github.com/Julyssn) 七月 QQ：77322509
-[发卡网](https://faka.win) TG: [@发卡网](https://t.me/super_faka_bot) 增加luna移动端公告、增加公告边框、为支付跳转按钮与支付二维码之间增加间距
+保留说明：Luna 模板已适配移动端公告、公告边框以及支付跳转区域间距优化。

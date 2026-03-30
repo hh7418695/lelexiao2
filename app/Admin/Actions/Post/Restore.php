@@ -17,7 +17,7 @@ class Restore extends RowAction
     // 注意构造方法的参数必须要有默认值
     public function __construct(string $model = null)
     {
-        $this->title = admin_trans('dujiaoka.restore');
+        $this->title = admin_trans('lelexiao.restore');
         $this->model = $model;
     }
 
@@ -28,12 +28,12 @@ class Restore extends RowAction
 
         $model::withTrashed()->findOrFail($key)->restore();
 
-        return $this->response()->success(admin_trans('dujiaoka.restored'))->refresh();
+        return $this->response()->success(admin_trans('lelexiao.restored'))->refresh();
     }
 
     public function confirm()
     {
-        return [admin_trans('dujiaoka.are_you_restore_sure')];
+        return [admin_trans('lelexiao.are_you_restore_sure')];
     }
 
     public function parameters()

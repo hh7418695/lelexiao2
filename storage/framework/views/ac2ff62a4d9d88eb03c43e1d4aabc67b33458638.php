@@ -1,1 +1,0 @@
-<div class="help-block with-errors"></div><?php /**PATH /Users/vercetti/Project/lelexiao2/vendor/dcat/laravel-admin/src/../resources/views/form/error.blade.php ENDPATH**/ ?>

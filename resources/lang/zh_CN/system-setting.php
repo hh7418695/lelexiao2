@@ -1,6 +1,5 @@
 <?php
 
-
 return [
     'labels' => [
         'SystemSetting' => '系统设置',
@@ -30,12 +29,12 @@ return [
         'is_open_telegram_push' => '是否开启Telegram推送',
         'telegram_userid' => 'Telegram用户id',
         'telegram_bot_token' => 'Telegram通讯token',
-		'is_open_bark_push' => '是否开启Bark推送',
-		'is_open_bark_push_url' => '是否推送订单URL',
-		'bark_server' => 'Bark服务器',
-		'bark_token' => 'Bark通讯Token',
-		'is_open_qywxbot_push' => '是否开启企业微信Bot推送',
-		'qywxbot_key' => '企业微信Bot通讯Key',
+        'is_open_bark_push' => '是否开启Bark推送',
+        'is_open_bark_push_url' => '是否推送订单URL',
+        'bark_server' => 'Bark服务器',
+        'bark_token' => 'Bark通讯Token',
+        'is_open_qywxbot_push' => '是否开启企业微信Bot推送',
+        'qywxbot_key' => '企业微信Bot通讯Key',
 
         'template' => '站点模板',
         'language' => '站点语言',
@@ -58,6 +57,6 @@ return [
     ],
     'rule_messages' => [
         'save_system_setting_success' => '系统配置保存成功！',
-        'change_reboot_php_worker' => '确认修改？'
-    ]
+        'change_reboot_php_worker' => '确认修改？',
+    ],
 ];

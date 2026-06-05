@@ -1,8 +1,6 @@
 <?php
 
-
 namespace App\Admin\Charts;
-
 
 use App\Models\Order;
 use Dcat\Admin\Admin;
@@ -12,7 +10,6 @@ use Illuminate\Support\Carbon;
 
 class PayoutRateCard extends Donut
 {
-
     protected $labels;
 
     /**
@@ -41,7 +38,6 @@ class PayoutRateCard extends Donut
     /**
      * 处理请求
      *
-     * @param Request $request
      *
      * @return mixed|void
      */
@@ -62,7 +58,7 @@ class PayoutRateCard extends Donut
                 $startTime = Carbon::today();
                 break;
             default:
-                $startTime =  Carbon::now()->subDays(7);
+                $startTime = Carbon::now()->subDays(7);
         }
         // 成功的数量
         $success = Order::query()
@@ -84,23 +80,21 @@ class PayoutRateCard extends Donut
     /**
      * 设置图表数据.
      *
-     * @param array $data
      *
      * @return $this
      */
     public function withChart(array $data)
     {
         return $this->chart([
-            'series' => $data
+            'series' => $data,
         ]);
     }
 
     /**
      * 设置卡片头部内容.
      *
-     * @param mixed $success
-     * @param mixed $unpaid
-     *
+     * @param  mixed  $success
+     * @param  mixed  $unpaid
      * @return $this
      */
     protected function withContent($success, $unpaid)
@@ -127,5 +121,4 @@ class PayoutRateCard extends Donut
 HTML
         );
     }
-
 }

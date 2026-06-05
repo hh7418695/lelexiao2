@@ -7,18 +7,16 @@ use App\Admin\Actions\Post\Restore;
 use App\Admin\Repositories\Order;
 use App\Models\Coupon;
 use App\Models\Goods;
+use App\Models\Order as OrderModel;
 use App\Models\Pay;
 use Dcat\Admin\Admin;
 use Dcat\Admin\Form;
 use Dcat\Admin\Grid;
-use Dcat\Admin\Show;
 use Dcat\Admin\Http\Controllers\AdminController;
-use App\Models\Order as OrderModel;
+use Dcat\Admin\Show;
 
 class OrderController extends AdminController
 {
-
-
     /**
      * Make a grid builder.
      *
@@ -54,7 +52,7 @@ class OrderController extends AdminController
             $grid->column('created_at');
             $grid->column('updated_at')->sortable();
             $grid->disableCreateButton();
-            
+
             // 添加导出功能
             $grid->export()->titles([
                 'order_sn' => '订单号',
@@ -72,9 +70,9 @@ class OrderController extends AdminController
                 'buy_ip' => '购买IP',
                 'status' => '订单状态',
                 'created_at' => '创建时间',
-                'updated_at' => '更新时间'
+                'updated_at' => '更新时间',
             ]);
-            
+
             $grid->filter(function (Grid\Filter $filter) {
                 $filter->equal('order_sn');
                 $filter->like('title');
@@ -109,8 +107,7 @@ class OrderController extends AdminController
     /**
      * Make a show builder.
      *
-     * @param mixed $id
-     *
+     * @param  mixed  $id
      * @return Show
      */
     protected function detail($id)
@@ -130,7 +127,7 @@ class OrderController extends AdminController
             $show->field('actual_price');
             $show->field('buy_ip');
             $show->field('info')->unescape()->as(function ($info) {
-                return  "<textarea class=\"form-control field_wholesale_price_cnf _normal_\"  rows=\"10\" cols=\"30\">" . $info . "</textarea>";
+                return '<textarea class="form-control field_wholesale_price_cnf _normal_"  rows="10" cols="30">'.$info.'</textarea>';
             });
             $show->field('pay.pay_name', admin_trans('order.fields.pay_id'));
             $show->field('status')->using(OrderModel::getStatusMap());

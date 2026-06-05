@@ -5,117 +5,75 @@ namespace App\Http\Controllers;
 use App\Exceptions\RuleValidationException;
 use App\Models\Order;
 use App\Service\OrderProcessService;
+use App\Service\OrderService;
+use App\Service\PayService;
 
 class PayController extends BaseController
 {
-
-    /**
-     * 支付网关
-     * @var \App\Models\Pay
-     */
+    /** 支付网关 */
     protected $payGateway;
 
-
-    /**
-     * 订单
-     * @var \App\Models\Order
-     */
+    /** 订单 */
     protected $order;
 
-    /**
-     * 订单服务层
-     * @var \App\Service\OrderService
-     */
-    protected $orderService;
+    public function __construct(
+        protected readonly OrderService $orderService,
+        protected readonly PayService $payService,
+        protected readonly OrderProcessService $orderProcessService,
+    ) {}
 
     /**
-     * 支付服务层
-     * @var \App\Service\PayService
-     */
-    protected $payService;
-
-    /**
-     * 订单处理层.
-     * @var OrderProcessService
-     */
-    protected $orderProcessService;
-
-
-    public function __construct()
-    {
-        $this->orderService = app('Service\OrderService');
-        $this->payService = app('Service\PayService');
-        $this->orderProcessService = app('Service\OrderProcessService');
-    }
-
-    /**
-     * 订单检测
+     * 订单检测.
      *
-     * @param string $orderSN
      * @throws RuleValidationException
-
      */
-    public function checkOrder(string $orderSN)
+    public function checkOrder(string $orderSN): void
     {
-        // 订单
         $this->order = $this->orderService->detailOrderSN($orderSN);
-        if (!$this->order) {
+        if (! $this->order) {
             throw new RuleValidationException(__('lelexiao.prompt.order_does_not_exist'));
         }
-        // 订单过期
         if ($this->order->status == Order::STATUS_EXPIRED) {
             throw new RuleValidationException(__('lelexiao.prompt.order_is_expired'));
         }
-        // 已经支付了
         if ($this->order->status > Order::STATUS_WAIT_PAY) {
             throw new RuleValidationException(__('lelexiao.prompt.order_already_paid'));
         }
     }
 
     /**
-     * 加载支付网关
+     * 加载支付网关.
      *
-     * @param string $orderSN 订单号
-     * @param string $payCheck 支付标识
      * @throws RuleValidationException
-
      */
-    public function loadGateWay(string $orderSN, string $payCheck)
+    public function loadGateWay(string $orderSN, string $payCheck): void
     {
         $this->checkOrder($orderSN);
-        // 支付配置
         $this->payGateway = $this->payService->detailByCheck($payCheck);
-        if (!$this->payGateway) {
+        if (! $this->payGateway) {
             throw new RuleValidationException(__('lelexiao.prompt.pay_gateway_does_not_exist'));
         }
-        // 临时保存支付方式
         $this->order->pay_id = $this->payGateway->id;
         $this->order->save();
     }
 
     /**
      * 网关处理.
-     *
-     * @param string $handle 跳转方法
-     * @param string $payway 支付标识
-     * @param string $orderSN 订单.
-
      */
-    public function redirectGateway(string $handle,string $payway, string $orderSN)
+    public function redirectGateway(string $handle, string $payway, string $orderSN)
     {
         try {
             $this->checkOrder($orderSN);
-            $bccomp = bccomp($this->order->actual_price, 0.00, 2);
-            // 如果订单金额为0 代表无需支付，直接成功
-            if ($bccomp == 0) {
+
+            if (bccomp((string) $this->order->actual_price, '0.00', 2) == 0) {
                 $this->orderProcessService->completedOrder($this->order->order_sn, 0.00);
+
                 return redirect(url('detail-order-sn', ['orderSN' => $this->order->order_sn]));
             }
+
             return redirect(url(urldecode($handle), ['payway' => $payway, 'orderSN' => $orderSN]));
-        } catch (RuleValidationException $exception) {
-            return $this->err($exception->getMessage());
+        } catch (RuleValidationException $e) {
+            return $this->err($e->getMessage());
         }
-
     }
-
 }

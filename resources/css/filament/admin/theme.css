@@ -1,0 +1,20 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@config 'tailwind.config.js';
+
+/* 圆形头像 — 用户菜单头像 + 所有 Filament 头像 */
+.fi-user-avatar {
+    border-radius: 9999px;
+}
+
+.fi-user-avatar img {
+    border-radius: 9999px;
+}
+
+button[aria-haspopup="menu"] img {
+    border-radius: 9999px;
+}
+
+.fi-avatar {
+    border-radius: 9999px;
+}

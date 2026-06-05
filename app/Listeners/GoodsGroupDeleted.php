@@ -2,10 +2,8 @@
 
 namespace App\Listeners;
 
-use App\Models\Goods;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Queue\InteractsWithQueue;
 use App\Events\GoodsGroupDeleted as GoodsGroupDeletedEvent;
+use App\Models\Goods;
 
 class GoodsGroupDeleted
 {
@@ -22,7 +20,6 @@ class GoodsGroupDeleted
     /**
      * Handle the event.
      *
-     * @param  GoodsGroupDeletedEvent  $event
      * @return void
      */
     public function handle(GoodsGroupDeletedEvent $event)

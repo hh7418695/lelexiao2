@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\PayResource\Pages;
+use App\Models\Pay as PayModel;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Forms\Form;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Table;
+
+class PayResource extends Resource
+{
+    protected static ?string $model = PayModel::class;
+
+    protected static ?string $navigationIcon = 'heroicon-o-credit-card';
+
+    protected static ?string $navigationGroup = '配置';
+
+    protected static ?string $label = '支付通道';
+
+    public static function form(Form $form): Form
+    {
+        return $form->schema([
+            TextInput::make('pay_name')->label('支付名称')->required(),
+            TextInput::make('pay_check')->label('支付标识')->required(),
+            Select::make('pay_method')->label('支付方式')->options([1 => '跳转', 2 => '扫码'])->required(),
+            Select::make('pay_client')->label('支付场景')->options([1 => '电脑', 2 => '手机', 3 => '全部'])->default(1),
+            TextInput::make('merchant_id')->label('商户ID'),
+            Textarea::make('merchant_key')->label('商户KEY'),
+            Textarea::make('merchant_pem')->label('商户密钥')->required(),
+            TextInput::make('pay_handleroute')->label('处理路由')->required(),
+            Toggle::make('is_open')->label('启用')->default(true),
+        ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                Tables\Columns\TextColumn::make('pay_name')->label('名称')->searchable(),
+                Tables\Columns\TextColumn::make('pay_check')->label('标识'),
+                Tables\Columns\ToggleColumn::make('is_open')->label('启用'),
+            ])
+            ->defaultSort('id', 'desc')
+            ->filters([Tables\Filters\TrashedFilter::make()])
+            ->actions([Tables\Actions\RestoreAction::make(), Tables\Actions\ForceDeleteAction::make()])
+            ->bulkActions([Tables\Actions\BulkActionGroup::make([Tables\Actions\RestoreBulkAction::make(), Tables\Actions\ForceDeleteBulkAction::make(), Tables\Actions\DeleteBulkAction::make()])]);
+    }
+
+    public static function getPages(): array
+    {
+        return ['index' => Pages\ListPays::route('/')];
+    }
+}

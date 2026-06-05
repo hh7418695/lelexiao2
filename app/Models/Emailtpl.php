@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Emailtpl extends Model
 {
-
     use SoftDeletes;
 
     protected $table = 'emailtpls';
 
+    protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 }

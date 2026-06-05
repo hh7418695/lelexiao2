@@ -4,52 +4,34 @@ namespace App\Http\Middleware;
 
 use App\Models\BaseModel;
 use Closure;
-use Germey\Geetest\GeetestServiceProvider;
 
 class LelexiaoBoot
 {
     /**
      * Handle an incoming request.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
-     * @return mixed
      */
     public function handle($request, Closure $next)
     {
-        $installLock = base_path() . DIRECTORY_SEPARATOR . 'install.lock';
+        // 安装检查
+        $installLock = base_path('install.lock');
         if (! file_exists($installLock)) {
             return redirect(url('install'));
         }
 
+        // QQ/微信反红跳转
         $userAgent = $request->header('user-agent');
-        $nowUri = site_url() . $request->path();
-        $tplPath = 'common/notencent';
+        $nowUri = site_url().$request->path();
         if (
-            (strpos($userAgent, 'QQ/')
+            (strpos($userAgent, 'QQ/') !== false
             || strpos($userAgent, 'MicroMessenger') !== false)
             && lelexiao_config_get('is_open_anti_red', BaseModel::STATUS_OPEN) == BaseModel::STATUS_OPEN
         ) {
-            return response()->view($tplPath, ['nowUri' => $nowUri]);
+            return response()->view('common/notencent', ['nowUri' => $nowUri]);
         }
 
+        // 语言设置
         $lang = lelexiao_config_get('language', 'zh_CN');
         app()->setLocale($lang);
-
-        $geetest = lelexiao_config_get('is_open_geetest', BaseModel::STATUS_CLOSE);
-        if ($geetest == BaseModel::STATUS_OPEN) {
-            $geetestConfig = [
-                'key' => lelexiao_config_get('geetest_key'),
-                'id' => lelexiao_config_get('geetest_id'),
-                'lang' => $lang,
-            ];
-
-            config([
-                'geetest' => array_merge(config('mail'), $geetestConfig),
-            ]);
-
-            (new GeetestServiceProvider(app()))->register();
-        }
 
         return $next($request);
     }

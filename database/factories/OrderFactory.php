@@ -1,18 +1,19 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+/** @var Factory $factory */
 
-use App\Model;
+use App\Models\Order;
 use Faker\Generator as Faker;
+use Illuminate\Database\Eloquent\Factory;
 use Illuminate\Support\Str;
 
-$factory->define(\App\Models\Order::class, function (Faker $faker) {
+$factory->define(Order::class, function (Faker $faker) {
     return [
         'order_sn' => strtoupper(Str::random(12)),
         'goods_id' => rand(1, 3),
         'coupon_id' => rand(1, 3),
         'title' => $faker->words(3, true),
-        'type' => rand(1,2),
+        'type' => rand(1, 2),
         'goods_price' => $faker->randomFloat(2, 10, 100),
         'buy_amount' => rand(1, 10),
         'coupon_discount_price' => $faker->randomFloat(2, 0, 100),

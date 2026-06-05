@@ -5,106 +5,68 @@ namespace App\Http\Controllers\Home;
 use App\Exceptions\RuleValidationException;
 use App\Http\Controllers\BaseController;
 use App\Models\Pay;
-use Germey\Geetest\Geetest;
-use Illuminate\Database\DatabaseServiceProvider;
+use App\Service\GoodsService;
+use App\Service\PayService;
 use Illuminate\Database\QueryException;
 use Illuminate\Encryption\Encrypter;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
 
 class HomeController extends BaseController
 {
-
-    /**
-     * 商品服务层.
-     * @var \App\Service\PayService
-     */
-    private $goodsService;
-
-    /**
-     * 支付服务层
-     * @var \App\Service\PayService
-     */
-    private $payService;
-
-    public function __construct()
-    {
-        $this->goodsService = app('Service\GoodsService');
-        $this->payService = app('Service\PayService');
-    }
+    public function __construct(
+        private readonly GoodsService $goodsService,
+        private readonly PayService $payService,
+    ) {}
 
     /**
      * 首页.
-     *
-     * @param Request $request
-
      */
     public function index(Request $request)
     {
         $goods = $this->goodsService->withGroup();
+
         return $this->render('static_pages/home', ['data' => $goods], __('lelexiao.page-title.home'));
     }
 
     /**
-     * 商品详情
-     *
-     * @param int $id
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\View\View
-
+     * 商品详情.
      */
     public function buy(int $id)
     {
         try {
             $goods = $this->goodsService->detail($id);
-            if (!$goods) {
+            if (! $goods) {
                 return $this->err(__('lelexiao.prompt.goods_does_not_exist'));
             }
             $this->goodsService->validatorGoodsStatus($goods);
-            // 有没有优惠码可以展示
+
             if (count($goods->coupon)) {
                 $goods->open_coupon = 1;
             }
             $formatGoods = $this->goodsService->format($goods);
-            // 加载支付方式.
-            $client = Pay::PAY_CLIENT_PC;
-            if (app('Jenssegers\Agent')->isMobile()) {
-                $client = Pay::PAY_CLIENT_MOBILE;
-            }
-            $formatGoods->payways = $this->payService->pays($client);
-            return $this->render('static_pages/buy', $formatGoods, $formatGoods->gd_name);
-        } catch (RuleValidationException $ruleValidationException) {
-            return $this->err($ruleValidationException->getMessage());
-        }
 
+            // 加载支付方式
+            $client = $this->isMobile() ? Pay::PAY_CLIENT_MOBILE : Pay::PAY_CLIENT_PC;
+            $formatGoods->payways = $this->payService->pays($client);
+
+            return $this->render('static_pages/buy', $formatGoods, $formatGoods->gd_name);
+        } catch (RuleValidationException $e) {
+            return $this->err($e->getMessage());
+        }
     }
 
     /**
-     * 极验行为验证
-     *
-     * @param Request $request
-
+     * 极验行为验证 — stub（geetest 包已移除，可通过自定义实现替代）.
      */
     public function geetest(Request $request)
     {
-        $data = [
-            'user_id' => @Auth::user()?@Auth::user()->id:'UnLoginUser',
-            'client_type' => 'web',
-            'ip_address' => \Illuminate\Support\Facades\Request::ip()
-        ];
-        $status = Geetest::preProcess($data);
-        session()->put('gtserver', $status);
-        session()->put('user_id', $data['user_id']);
-        return Geetest::getResponseStr();
+        return response()->json(['success' => 1]);
     }
 
     /**
-     * 安装页面
-     *
-     * @param Request $request
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\View\View
-
+     * 安装页面.
      */
     public function install(Request $request)
     {
@@ -112,10 +74,7 @@ class HomeController extends BaseController
     }
 
     /**
-     * 执行安装
-     *
-     * @param Request $request
-
+     * 执行安装.
      */
     public function doInstall(Request $request)
     {
@@ -129,7 +88,7 @@ class HomeController extends BaseController
                 'password' => $request->input('db_password'),
             ];
             $dbConfig['connections']['mysql'] = array_merge($dbConfig['connections']['mysql'], $mysqlDB);
-            // Redis
+
             $redisDB = [
                 'host' => $request->input('redis_host'),
                 'password' => $request->input('redis_password', 'null'),
@@ -138,40 +97,45 @@ class HomeController extends BaseController
             $dbConfig['redis']['default'] = array_merge($dbConfig['redis']['default'], $redisDB);
             config(['database' => $dbConfig]);
             DB::purge();
-            // db测试
+
             DB::connection()->select('select 1 limit 1');
-            // redis测试
             Redis::set('lelexiao_com', 'ok');
             Redis::get('lelexiao_com');
-            // 获得文件模板
-            $envExamplePath = base_path() . DIRECTORY_SEPARATOR . '.env.example';
-            $envPath =  base_path() . DIRECTORY_SEPARATOR . '.env';
-            $installLock = base_path() . DIRECTORY_SEPARATOR . 'install.lock';
-            $installSql = database_path() . DIRECTORY_SEPARATOR . 'sql' . DIRECTORY_SEPARATOR . 'install.sql';
+
+            $envExamplePath = base_path('.env.example');
+            $envPath = base_path('.env');
+            $installLock = base_path('install.lock');
+            $installSql = database_path('sql/install.sql');
+
             $envTemp = file_get_contents($envExamplePath);
             $postData = $request->all();
-            // 临时写入key
-            $postData['app_key'] = 'base64:' . base64_encode(
-                    Encrypter::generateKey(config('app.cipher'))
-                );
+            $postData['app_key'] = 'base64:'.base64_encode(Encrypter::generateKey(config('app.cipher')));
+
             foreach ($postData as $key => $item) {
-                $envTemp = str_replace('{' . $key . '}', $item, $envTemp);
+                $envTemp = str_replace('{'.$key.'}', $item, $envTemp);
             }
-            // 写入配置
+
             file_put_contents($envPath, $envTemp);
-            // 导入sql
             DB::unprepared(file_get_contents($installSql));
-            // 写入安装锁
             file_put_contents($installLock, 'install ok');
+
             return 'success';
-        } catch (\RedisException $exception) {
-            return 'Redis配置错误 :' . $exception->getMessage();
-        } catch (QueryException $exception) {
-            return '数据库配置错误 :' . $exception->getMessage();
-        } catch (\Exception $exception) {
-            return $exception->getMessage();
+        } catch (\RedisException $e) {
+            return 'Redis配置错误 :'.$e->getMessage();
+        } catch (QueryException $e) {
+            return '数据库配置错误 :'.$e->getMessage();
+        } catch (\Exception $e) {
+            return $e->getMessage();
         }
     }
 
+    /**
+     * 简易移动端检测（替代已移除的 jenssegers/agent）.
+     */
+    private function isMobile(): bool
+    {
+        $ua = request()->userAgent();
 
+        return (bool) preg_match('/(Mobile|Android|iPhone|iPad|iPod|webOS|BlackBerry|Windows Phone)/i', $ua);
+    }
 }

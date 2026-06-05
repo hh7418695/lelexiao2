@@ -1,21 +1,18 @@
 <?php
 
-
 namespace App\Admin\Actions\Post;
-
 
 use Dcat\Admin\Grid\RowAction;
 use Illuminate\Http\Request;
 
 class Restore extends RowAction
 {
-
     protected $title;
 
     protected $model;
 
     // 注意构造方法的参数必须要有默认值
-    public function __construct(string $model = null)
+    public function __construct(?string $model = null)
     {
         $this->title = admin_trans('lelexiao.restore');
         $this->model = $model;
@@ -42,5 +39,4 @@ class Restore extends RowAction
             'model' => $this->model,
         ];
     }
-
 }

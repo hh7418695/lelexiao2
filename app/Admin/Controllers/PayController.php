@@ -5,16 +5,14 @@ namespace App\Admin\Controllers;
 use App\Admin\Actions\Post\BatchRestore;
 use App\Admin\Actions\Post\Restore;
 use App\Admin\Repositories\Pay;
+use App\Models\Pay as PayModel;
 use Dcat\Admin\Form;
 use Dcat\Admin\Grid;
-use Dcat\Admin\Show;
 use Dcat\Admin\Http\Controllers\AdminController;
-use App\Models\Pay as PayModel;
+use Dcat\Admin\Show;
 
 class PayController extends AdminController
 {
-
-
     /**
      * Make a grid builder.
      *
@@ -22,7 +20,7 @@ class PayController extends AdminController
      */
     protected function grid()
     {
-        return Grid::make(new Pay(), function (Grid $grid) {
+        return Grid::make(new Pay, function (Grid $grid) {
             $grid->column('id')->sortable();
             $grid->column('pay_name');
             $grid->column('pay_check');
@@ -58,13 +56,12 @@ class PayController extends AdminController
     /**
      * Make a show builder.
      *
-     * @param mixed $id
-     *
+     * @param  mixed  $id
      * @return Show
      */
     protected function detail($id)
     {
-        return Show::make($id, new Pay(), function (Show $show) {
+        return Show::make($id, new Pay, function (Show $show) {
             $show->field('id');
             $show->field('pay_name');
             $show->field('merchant_id');
@@ -105,7 +102,7 @@ class PayController extends AdminController
      */
     protected function form()
     {
-        return Form::make(new Pay(), function (Form $form) {
+        return Form::make(new Pay, function (Form $form) {
             $form->display('id');
             $form->text('pay_name')->required();
             $form->text('merchant_id')->required();

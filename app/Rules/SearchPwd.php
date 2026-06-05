@@ -29,6 +29,7 @@ class SearchPwd implements Rule
         if (lelexiao_config_get('is_open_search_pwd') == BaseModel::STATUS_OPEN && empty($value)) {
             return false;
         }
+
         return true;
     }
 

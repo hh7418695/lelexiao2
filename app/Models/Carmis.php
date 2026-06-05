@@ -2,14 +2,19 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Carmis extends BaseModel
 {
-
     use SoftDeletes;
 
     protected $table = 'carmis';
+
+    protected $casts = [
+        'status' => 'integer',
+        'is_loop' => 'boolean',
+    ];
 
     /**
      * 未售出
@@ -25,25 +30,22 @@ class Carmis extends BaseModel
      * 获取组建映射
      *
      * @return array
-
      */
     public static function getStatusMap()
     {
         return [
             self::STATUS_UNSOLD => admin_trans('carmis.fields.status_unsold'),
-            self::STATUS_SOLD => admin_trans('carmis.fields.status_sold')
+            self::STATUS_SOLD => admin_trans('carmis.fields.status_sold'),
         ];
     }
 
     /**
      * 关联商品
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-
+     * @return BelongsTo
      */
     public function goods()
     {
         return $this->belongsTo(Goods::class, 'goods_id');
     }
-
 }

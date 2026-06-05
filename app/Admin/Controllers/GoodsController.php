@@ -7,18 +7,16 @@ use App\Admin\Actions\Post\Restore;
 use App\Admin\Repositories\Goods;
 use App\Models\Carmis;
 use App\Models\Coupon;
+use App\Models\Goods as GoodsModel;
 use App\Models\GoodsGroup as GoodsGroupModel;
 use Dcat\Admin\Admin;
 use Dcat\Admin\Form;
 use Dcat\Admin\Grid;
-use Dcat\Admin\Show;
 use Dcat\Admin\Http\Controllers\AdminController;
-use App\Models\Goods as GoodsModel;
+use Dcat\Admin\Show;
 
 class GoodsController extends AdminController
 {
-
-
     /**
      * Make a grid builder.
      *
@@ -83,13 +81,12 @@ class GoodsController extends AdminController
     /**
      * Make a show builder.
      *
-     * @param mixed $id
-     *
+     * @param  mixed  $id
      * @return Show
      */
     protected function detail($id)
     {
-        return Show::make($id, new Goods(), function (Show $show) {
+        return Show::make($id, new Goods, function (Show $show) {
             $show->id('id');
             $show->field('gd_name');
             $form->field('gd_description');
@@ -115,14 +112,14 @@ class GoodsController extends AdminController
                 }
             });
             $show->wholesale_price_cnf()->unescape()->as(function ($wholesalePriceCnf) {
-                return  "<textarea class=\"form-control field_wholesale_price_cnf _normal_\"  rows=\"10\" cols=\"30\">" . $wholesalePriceCnf . "</textarea>";
+                return '<textarea class="form-control field_wholesale_price_cnf _normal_"  rows="10" cols="30">'.$wholesalePriceCnf.'</textarea>';
             });
             $show->other_ipu_cnf()->unescape()->as(function ($otherIpuCnf) {
-                return  "<textarea class=\"form-control field_wholesale_price_cnf _normal_\"  rows=\"10\" cols=\"30\">" . $otherIpuCnf . "</textarea>";
+                return '<textarea class="form-control field_wholesale_price_cnf _normal_"  rows="10" cols="30">'.$otherIpuCnf.'</textarea>';
             });
             $show->api_hook()->unescape()->as(function ($apiHook) {
-                return  "<textarea class=\"form-control field_wholesale_price_cnf _normal_\"  rows=\"10\" cols=\"30\">" . $apiHook . "</textarea>";
-            });;
+                return '<textarea class="form-control field_wholesale_price_cnf _normal_"  rows="10" cols="30">'.$apiHook.'</textarea>';
+            });
         });
     }
 
@@ -133,7 +130,7 @@ class GoodsController extends AdminController
      */
     protected function form()
     {
-        return Form::make(new Goods(), function (Form $form) {
+        return Form::make(new Goods, function (Form $form) {
             $form->display('id');
             $form->text('gd_name')->required();
             $form->text('gd_description')->required();

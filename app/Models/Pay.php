@@ -3,14 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Model;
 
 class Pay extends BaseModel
 {
-
     use SoftDeletes;
 
     protected $table = 'pays';
+
+    protected $casts = [
+        'is_open' => 'boolean',
+        'pay_method' => 'integer',
+        'pay_client' => 'integer',
+    ];
 
     /**
      * 跳转
@@ -53,5 +57,4 @@ class Pay extends BaseModel
             self::PAY_CLIENT_ALL => admin_trans('pay.fields.pay_client_all'),
         ];
     }
-
 }

@@ -16,7 +16,7 @@
                     <div class="col-12 col-lg-7">
                         <div class="hero-copy">
                             <span class="hero-kicker">LELEXIAO</span>
-                            <h1>{{ lelexiao_config_get('title', lelexiao_config_get('text_logo', '乐乐消')) }}</h1>
+                            <h1>{{ lelexiao_config_get('title', lelexiao_config_get('text_logo', '乐消宝')) }}</h1>
                             <p>{{ lelexiao_config_get('description', '精选商品统一展示，支持快速下单、自动交付与订单自助查询。') }}</p>
                             <div class="hero-actions">
                                 <a href="#catalog" class="btn btn-primary btn-lg">立即选购</a>

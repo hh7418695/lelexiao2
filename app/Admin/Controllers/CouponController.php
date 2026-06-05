@@ -5,17 +5,15 @@ namespace App\Admin\Controllers;
 use App\Admin\Actions\Post\BatchRestore;
 use App\Admin\Actions\Post\Restore;
 use App\Admin\Repositories\Coupon;
+use App\Models\Coupon as CouponModel;
 use App\Models\Goods;
-use Dcat\Admin\Admin;
 use Dcat\Admin\Form;
 use Dcat\Admin\Grid;
-use Dcat\Admin\Show;
 use Dcat\Admin\Http\Controllers\AdminController;
-use App\Models\Coupon as CouponModel;
+use Dcat\Admin\Show;
 
 class CouponController extends AdminController
 {
-
     /**
      * Make a grid builder.
      *
@@ -56,13 +54,12 @@ class CouponController extends AdminController
     /**
      * Make a show builder.
      *
-     * @param mixed $id
-     *
+     * @param  mixed  $id
      * @return Show
      */
     protected function detail($id)
     {
-        return Show::make($id, new Coupon(), function (Show $show) {
+        return Show::make($id, new Coupon, function (Show $show) {
             $show->field('id');
             $show->field('discount');
             $show->field('is_use')->as(function ($isUse) {
@@ -101,6 +98,7 @@ class CouponController extends AdminController
                     if (! $v) {
                         return [];
                     }
+
                     // 从数据库中查出的二维数组中转化成ID
                     return array_column($v, 'id');
                 });

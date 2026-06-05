@@ -5,15 +5,14 @@ namespace App\Admin\Controllers;
 use App\Admin\Actions\Post\BatchRestore;
 use App\Admin\Actions\Post\Restore;
 use App\Admin\Repositories\GoodsGroup;
+use App\Models\GoodsGroup as GoodsGroupModel;
 use Dcat\Admin\Form;
 use Dcat\Admin\Grid;
-use Dcat\Admin\Show;
 use Dcat\Admin\Http\Controllers\AdminController;
-use App\Models\GoodsGroup as GoodsGroupModel;
+use Dcat\Admin\Show;
 
 class GoodsGroupController extends AdminController
 {
-
     /**
      * Make a grid builder.
      *
@@ -21,7 +20,7 @@ class GoodsGroupController extends AdminController
      */
     protected function grid()
     {
-        return Grid::make(new GoodsGroup(), function (Grid $grid) {
+        return Grid::make(new GoodsGroup, function (Grid $grid) {
             $grid->model()->orderBy('id', 'DESC');
             $grid->column('id')->sortable();
             $grid->column('gp_name')->editable();
@@ -50,13 +49,12 @@ class GoodsGroupController extends AdminController
     /**
      * Make a show builder.
      *
-     * @param mixed $id
-     *
+     * @param  mixed  $id
      * @return Show
      */
     protected function detail($id)
     {
-        return Show::make($id, new GoodsGroup(), function (Show $show) {
+        return Show::make($id, new GoodsGroup, function (Show $show) {
             $show->field('id');
             $show->field('gp_name');
             $show->field('is_open')->as(function ($isOpen) {
@@ -79,7 +77,7 @@ class GoodsGroupController extends AdminController
      */
     protected function form()
     {
-        return Form::make(new GoodsGroup(), function (Form $form) {
+        return Form::make(new GoodsGroup, function (Form $form) {
             $form->display('id');
             $form->text('gp_name');
             $form->switch('is_open')->default(GoodsGroupModel::STATUS_OPEN);

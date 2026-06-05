@@ -1,8 +1,6 @@
 <?php
 
-
 namespace App\Admin\Charts;
-
 
 use App\Models\Order;
 use Dcat\Admin\Widgets\Metrics\RadialBar;
@@ -12,7 +10,6 @@ use Illuminate\Support\Facades\DB;
 
 class DashBoard extends RadialBar
 {
-
     /**
      * 初始化卡片内容
      */
@@ -35,7 +32,6 @@ class DashBoard extends RadialBar
     /**
      * 处理请求
      *
-     * @param Request $request
      *
      * @return mixed|void
      */
@@ -87,13 +83,12 @@ class DashBoard extends RadialBar
     /**
      * 订单总数
      *
-     * @param $count
      * @return DashBoard
-
      */
     public function withOrderCount($count)
     {
         $title = admin_trans('lelexiao.order_count_number');
+
         return $this->content(
             <<<HTML
 <div class="d-flex flex-column flex-wrap text-center">
@@ -107,7 +102,6 @@ HTML
     /**
      * 成交率.
      *
-     * @param int $data
      *
      * @return $this
      */
@@ -119,13 +113,7 @@ HTML
     }
 
     /**
-     * @param $pending
-     * @param $processing
-     * @param $completed
-     * @param $failure
-     * @param $abnormal
      * @return DashBoard
-
      */
     public function withFooter($pending, $processing, $completed, $failure, $abnormal)
     {
@@ -134,6 +122,7 @@ HTML
         $statusCompletedNumber = admin_trans('lelexiao.status_completed_number');
         $statusFailureNumber = admin_trans('lelexiao.status_failure_number');
         $statusAbnormalNumber = admin_trans('lelexiao.status_abnormal_number');
+
         return $this->footer(
             <<<HTML
 <div class="d-flex justify-content-between p-1" style="padding-top: 0!important;">

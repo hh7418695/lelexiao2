@@ -3,14 +3,24 @@
 namespace App\Models;
 
 use App\Events\OrderUpdated;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Order extends BaseModel
 {
-
     use SoftDeletes;
 
     protected $table = 'orders';
+
+    protected $casts = [
+        'goods_price' => 'decimal:2',
+        'coupon_discount_price' => 'decimal:2',
+        'wholesale_discount_price' => 'decimal:2',
+        'total_price' => 'decimal:2',
+        'actual_price' => 'decimal:2',
+        'status' => 'integer',
+        'coupon_ret_back' => 'boolean',
+    ];
 
     /**
      * 待支付
@@ -58,15 +68,13 @@ class Order extends BaseModel
     const COUPON_BACK_OK = 1;
 
     protected $dispatchesEvents = [
-        'updated' => OrderUpdated::class
+        'updated' => OrderUpdated::class,
     ];
-
 
     /**
      * 状态映射
      *
      * @return array
-
      */
     public static function getStatusMap()
     {
@@ -77,7 +85,7 @@ class Order extends BaseModel
             self::STATUS_COMPLETED => admin_trans('order.fields.status_completed'),
             self::STATUS_FAILURE => admin_trans('order.fields.status_failure'),
             self::STATUS_ABNORMAL => admin_trans('order.fields.status_abnormal'),
-            self::STATUS_EXPIRED => admin_trans('order.fields.status_expired')
+            self::STATUS_EXPIRED => admin_trans('order.fields.status_expired'),
         ];
     }
 
@@ -85,21 +93,19 @@ class Order extends BaseModel
      * 类型映射
      *
      * @return array
-
      */
     public static function getTypeMap()
     {
         return [
             self::AUTOMATIC_DELIVERY => admin_trans('goods.fields.automatic_delivery'),
-            self::MANUAL_PROCESSING => admin_trans('goods.fields.manual_processing')
+            self::MANUAL_PROCESSING => admin_trans('goods.fields.manual_processing'),
         ];
     }
 
     /**
      * 关联商品
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-
+     * @return BelongsTo
      */
     public function goods()
     {
@@ -109,8 +115,7 @@ class Order extends BaseModel
     /**
      * 关联优惠券
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-
+     * @return BelongsTo
      */
     public function coupon()
     {
@@ -120,12 +125,10 @@ class Order extends BaseModel
     /**
      * 关联支付
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-
+     * @return BelongsTo
      */
     public function pay()
     {
         return $this->belongsTo(Pay::class, 'pay_id');
     }
-
 }

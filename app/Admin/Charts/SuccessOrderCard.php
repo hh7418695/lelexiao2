@@ -1,8 +1,6 @@
 <?php
 
-
 namespace App\Admin\Charts;
-
 
 use App\Models\Order;
 use Dcat\Admin\Widgets\Metrics\Line;
@@ -12,7 +10,6 @@ use Illuminate\Support\Facades\DB;
 
 class SuccessOrderCard extends Line
 {
-
     /**
      * 初始化卡片内容
      *
@@ -33,7 +30,6 @@ class SuccessOrderCard extends Line
     /**
      * 处理请求
      *
-     * @param Request $request
      *
      * @return mixed|void
      */
@@ -51,7 +47,7 @@ class SuccessOrderCard extends Line
                 $startTime = Carbon::today();
                 break;
             default:
-                $startTime =  Carbon::now()->subDays(7);
+                $startTime = Carbon::now()->subDays(7);
         }
         // 分组查询
         $orderGroup = Order::query()
@@ -72,7 +68,6 @@ class SuccessOrderCard extends Line
     /**
      * 设置图表数据.
      *
-     * @param array $data
      *
      * @return $this
      */
@@ -91,8 +86,7 @@ class SuccessOrderCard extends Line
     /**
      * 设置卡片内容.
      *
-     * @param string $content
-     *
+     * @param  string  $content
      * @return $this
      */
     public function withContent($content)
@@ -106,5 +100,4 @@ class SuccessOrderCard extends Line
 HTML
         );
     }
-
 }

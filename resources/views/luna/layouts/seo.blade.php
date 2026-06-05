@@ -13,7 +13,8 @@
     <meta property="og:release_date" content="{{ $updated_at }}">
     <link rel="stylesheet" href="/assets/luna/layui/css/layui.css">
     <link rel="stylesheet" href="/assets/luna/main.css">
-    <link rel="shortcut icon" href="/assets/style/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.svg" />
     @if(\request()->getScheme() == "https")
         <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
     @endif

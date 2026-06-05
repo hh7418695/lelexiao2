@@ -4,21 +4,22 @@ namespace App\Admin\Forms;
 
 use App\Models\BaseModel;
 use Dcat\Admin\Widgets\Form;
+
 class SystemSetting extends Form
 {
     /**
      * Handle the form request.
      *
-     * @param array $input
      *
      * @return mixed
      */
     public function handle(array $input)
     {
         lelexiao_system_config_store($input);
+
         return $this
-				->response()
-				->success(admin_trans('system-setting.rule_messages.save_system_setting_success'));
+            ->response()
+            ->success(admin_trans('system-setting.rule_messages.save_system_setting_success'));
     }
 
     /**
@@ -96,5 +97,4 @@ class SystemSetting extends Form
     {
         return lelexiao_system_config_all();
     }
-
 }

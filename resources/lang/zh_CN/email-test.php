@@ -1,6 +1,5 @@
 <?php
 
-
 return [
     'labels' => [
         'success' => '发送成功',
@@ -10,10 +9,10 @@ return [
     ],
 
     'fields' => [
-        
+
     ],
     'options' => [
     ],
     'rule_messages' => [
-    ]
+    ],
 ];

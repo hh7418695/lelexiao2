@@ -1,42 +1,33 @@
 <?php
 
-
 namespace App\Service;
-
 
 use App\Models\Carmis;
 
 class CarmisService
 {
-
     /**
-     * 通过商品查询一些数量未使用的卡密
-     *
-     * @param int $goodsID 商品id
-     * @param int $byAmount 数量
-     * @return array|null
-
+     * 根据商品id和数量获取未售出的卡密.
      */
-    public function withGoodsByAmountAndStatusUnsold(int $goodsID, int $byAmount)
+    public function withGoodsByAmountAndStatusUnsold(int $goodsID, int $amount): array
     {
-        $carmis = Carmis::query()
+        if ($amount <= 0) {
+            return [];
+        }
+
+        return Carmis::query()
             ->where('goods_id', $goodsID)
             ->where('status', Carmis::STATUS_UNSOLD)
-            ->take($byAmount)
-            ->get();
-        return $carmis ? $carmis->toArray() : null;
+            ->take($amount)
+            ->get()
+            ->toArray();
     }
 
     /**
-     * 通过id集合设置卡密已售出
-     *
-     * @param array $ids 卡密id集合
-     * @return bool
-
+     * 通过IDs将卡密标记为已售出.
      */
-    public function soldByIDS(array $ids): bool
+    public function soldByIDS(array $ids): int
     {
-        return Carmis::query()->whereIn('id', $ids)->where('is_loop', 0)->update(['status' => Carmis::STATUS_SOLD]);
+        return Carmis::query()->whereIn('id', $ids)->update(['status' => Carmis::STATUS_SOLD]);
     }
-
 }

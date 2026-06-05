@@ -6,7 +6,7 @@
                 <div class="header-left clearfix">
                     <div class="logo text-center d-none d-md-block">
                         <a href="/">
-                            <img src="{{ picture_ulr(lelexiao_config_get('img_logo')) }}" alt="{{ lelexiao_config_get('text_logo', '乐乐消') }}">
+                            <img src="{{ picture_ulr(lelexiao_config_get('img_logo')) }}" alt="{{ lelexiao_config_get('text_logo', '乐消宝') }}">
                         </a>
                     </div>
                 </div>
@@ -16,7 +16,7 @@
                     <nav class="navbar navbar-expand-lg navbar-light">
                         <div class="container-fluid">
                             <a class="navbar-brand brand-lockup" href="/">
-                                <span class="brand-title">{{ lelexiao_config_get('text_logo', '乐乐消') }}</span>
+                                <span class="brand-title">{{ lelexiao_config_get('text_logo', '乐消宝') }}</span>
                                 <span class="brand-subtitle">选购、支付、查单一条线完成</span>
                             </a>
                             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"

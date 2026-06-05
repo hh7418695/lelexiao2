@@ -69,7 +69,7 @@ docker compose -f docker-compose.php74.yml exec app php artisan db:seed --class=
 This creates:
 
 - group: `演示专区`
-- product: `乐乐消演示商品`
+- product: `乐消宝演示商品`
 - sample delivery text: `DEMO-LELEXIAO-001`
 
 ## Useful commands

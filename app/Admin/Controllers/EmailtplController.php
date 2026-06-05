@@ -5,11 +5,11 @@ namespace App\Admin\Controllers;
 use App\Admin\Actions\Post\BatchRestore;
 use App\Admin\Actions\Post\Restore;
 use App\Admin\Repositories\Emailtpl;
+use App\Models\Emailtpl as EmailTplModel;
 use Dcat\Admin\Form;
 use Dcat\Admin\Grid;
-use Dcat\Admin\Show;
 use Dcat\Admin\Http\Controllers\AdminController;
-use App\Models\Emailtpl as EmailTplModel;
+use Dcat\Admin\Show;
 
 class EmailtplController extends AdminController
 {
@@ -20,7 +20,7 @@ class EmailtplController extends AdminController
      */
     protected function grid()
     {
-        return Grid::make(new Emailtpl(), function (Grid $grid) {
+        return Grid::make(new Emailtpl, function (Grid $grid) {
             $grid->column('id')->sortable();
             $grid->column('tpl_name');
             $grid->column('tpl_token');
@@ -49,13 +49,12 @@ class EmailtplController extends AdminController
     /**
      * Make a show builder.
      *
-     * @param mixed $id
-     *
+     * @param  mixed  $id
      * @return Show
      */
     protected function detail($id)
     {
-        return Show::make($id, new Emailtpl(), function (Show $show) {
+        return Show::make($id, new Emailtpl, function (Show $show) {
             $show->field('id');
             $show->field('tpl_name');
             $show->field('tpl_content');
@@ -72,7 +71,7 @@ class EmailtplController extends AdminController
      */
     protected function form()
     {
-        return Form::make(new Emailtpl(), function (Form $form) {
+        return Form::make(new Emailtpl, function (Form $form) {
             $form->display('id');
             $form->text('tpl_name')->required();
             $form->editor('tpl_content')->required();

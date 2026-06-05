@@ -1,8 +1,6 @@
 <?php
 
-
 namespace App\Admin\Charts;
-
 
 use App\Models\Order;
 use Dcat\Admin\Admin;
@@ -13,7 +11,6 @@ use Illuminate\Support\Facades\DB;
 
 class SalesCard extends Bar
 {
-
     /**
      * 初始化卡片内容
      */
@@ -46,7 +43,6 @@ class SalesCard extends Bar
     /**
      * 处理请求
      *
-     * @param Request $request
      *
      * @return mixed|void
      */
@@ -67,7 +63,7 @@ class SalesCard extends Bar
                 $startTime = Carbon::now()->subYear();
                 break;
             default:
-                $startTime =  Carbon::now()->subDays(7);
+                $startTime = Carbon::now()->subDays(7);
         }
         // 分组查询
         $orderGroup = Order::query()
@@ -84,14 +80,13 @@ class SalesCard extends Bar
             [
                 'name' => admin_trans('lelexiao.sales_chart'),
                 'data' => $orderGroup,
-            ]
+            ],
         ]);
     }
 
     /**
      * 设置图表数据.
      *
-     * @param array $data
      *
      * @return $this
      */
@@ -105,19 +100,19 @@ class SalesCard extends Bar
     /**
      * 设置卡片内容.
      *
-     * @param string $title
-     * @param string $value
-     * @param string $style
-     *
+     * @param  string  $title
+     * @param  string  $value
+     * @param  string  $style
      * @return $this
      */
-    public function withContent($title, $value, $style = 'success', $startTime, $endTime)
+    public function withContent($title, $value, $style, $startTime, $endTime)
     {
         $minHeight = '183px';
         $uri = admin_route('order.index', [
             'created_at[start]' => $startTime->format('Y-m-d H:i:s'),
-            'created_at[end]' => $endTime->format('Y-m-d H:i:s')
+            'created_at[end]' => $endTime->format('Y-m-d H:i:s'),
         ]);
+
         return $this->content(
             <<<HTML
 <div class="d-flex p-1 flex-column justify-content-between" style="padding-top: 0;width: 100%;height: 100%;min-height: {$minHeight}">
@@ -133,5 +128,4 @@ class SalesCard extends Bar
 HTML
         );
     }
-
 }

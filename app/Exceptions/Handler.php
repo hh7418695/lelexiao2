@@ -2,15 +2,15 @@
 
 namespace App\Exceptions;
 
-use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Throwable;
 
 class Handler extends ExceptionHandler
 {
     /**
      * A list of the exception types that are not reported.
      *
-     * @var array
+     * @var array<int, class-string<Throwable>>
      */
     protected $dontReport = [
         //
@@ -19,7 +19,7 @@ class Handler extends ExceptionHandler
     /**
      * A list of the inputs that are never flashed for validation exceptions.
      *
-     * @var array
+     * @var array<int, string>
      */
     protected $dontFlash = [
         'password',
@@ -28,33 +28,24 @@ class Handler extends ExceptionHandler
 
     /**
      * Report or log an exception.
-     *
-     * @param  \Exception  $exception
-     * @return void
-     *
-     * @throws \Exception
      */
-    public function report(Exception $exception)
+    public function report(Throwable $e): void
     {
-        parent::report($exception);
+        parent::report($e);
     }
 
     /**
      * Render an exception into an HTTP response.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Exception  $exception
-     * @return \Symfony\Component\HttpFoundation\Response
-     *
-     * @throws \Exception
      */
-    public function render($request, Exception $exception)
+    public function render($request, Throwable $e)
     {
-        if ($exception instanceof AppException) {
-            $layout = lelexiao_config_get('template', 'layui');
-            $tplPath = $layout . '/errors/error';
-            return view($tplPath, ['title' => __('lelexiao.error_title'), 'content' => $exception->getMessage(), 'url' => ""]);
+        if ($e instanceof AppException) {
+            $layout = lelexiao_config_get('template', 'unicorn');
+            $tplPath = $layout.'/errors/error';
+
+            return view($tplPath, ['title' => __('lelexiao.error_title'), 'content' => $e->getMessage(), 'url' => '']);
         }
-        return parent::render($request, $exception);
+
+        return parent::render($request, $e);
     }
 }

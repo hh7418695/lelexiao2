@@ -9,11 +9,9 @@ use Illuminate\Support\Facades\Storage;
 
 class ImportCarmis extends Form
 {
-
     /**
      * Handle the form request.
      *
-     * @param array $input
      *
      * @return mixed
      */
@@ -22,17 +20,17 @@ class ImportCarmis extends Form
         if (empty($input['carmis_list']) && empty($input['carmis_txt'])) {
             return $this->response()->error(admin_trans('carmis.rule_messages.carmis_list_and_carmis_txt_can_not_be_empty'));
         }
-        $carmisContent = "";
-        if (!empty($input['carmis_txt'])) {
+        $carmisContent = '';
+        if (! empty($input['carmis_txt'])) {
             $carmisContent = Storage::disk('public')->get($input['carmis_txt']);
         }
-        if (!empty($input['carmis_list'])) {
+        if (! empty($input['carmis_list'])) {
             $carmisContent = $input['carmis_list'];
         }
         $carmisData = [];
         $tempList = explode(PHP_EOL, $carmisContent);
         foreach ($tempList as $val) {
-            if (trim($val) != "") {
+            if (trim($val) != '') {
                 $carmisData[] = [
                     'goods_id' => $input['goods_id'],
                     'carmi' => trim($val),
@@ -48,10 +46,11 @@ class ImportCarmis extends Form
         Carmis::query()->insert($carmisData);
         // 删除文件
         Storage::disk('public')->delete($input['carmis_txt']);
+
         return $this
-				->response()
-				->success(admin_trans('carmis.rule_messages.import_carmis_success'))
-				->location('/carmis');
+            ->response()
+            ->success(admin_trans('carmis.rule_messages.import_carmis_success'))
+            ->location('/carmis');
     }
 
     /**
@@ -74,5 +73,4 @@ class ImportCarmis extends Form
             ->help(admin_trans('carmis.helps.carmis_list'));
         $this->switch('remove_duplication');
     }
-
 }

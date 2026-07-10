@@ -2,19 +2,166 @@
 
 @config 'tailwind.config.js';
 
-/* 圆形头像 — 用户菜单头像 + 所有 Filament 头像 */
-.fi-user-avatar {
-    border-radius: 9999px;
-}
+/* ==========================================================
+   乐消宝管理后台 — Filament 3 定制主题
+   与前台 unicorn 主题共用 靛蓝/紫 视觉语言
+   ========================================================== */
 
-.fi-user-avatar img {
-    border-radius: 9999px;
-}
-
-button[aria-haspopup="menu"] img {
-    border-radius: 9999px;
-}
-
+/* ===== 圆形头像 ===== */
+.fi-user-avatar,
+.fi-user-avatar img,
+button[aria-haspopup="menu"] img,
 .fi-avatar {
     border-radius: 9999px;
+}
+
+/* ===== 整体背景 ===== */
+.fi-body {
+    background-color: #f5f6fa;
+    background-image:
+        radial-gradient(900px 400px at 90% -10%, rgba(124, 58, 237, 0.05), transparent 60%),
+        radial-gradient(800px 380px at 0% -8%, rgba(79, 70, 229, 0.06), transparent 55%);
+    background-attachment: fixed;
+}
+
+.dark .fi-body {
+    background-color: rgb(17, 24, 39);
+    background-image:
+        radial-gradient(900px 400px at 90% -10%, rgba(124, 58, 237, 0.08), transparent 60%),
+        radial-gradient(800px 380px at 0% -8%, rgba(79, 70, 229, 0.08), transparent 55%);
+}
+
+/* ===== 侧边栏 ===== */
+.fi-sidebar {
+    border-right: 1px solid rgba(16, 24, 40, 0.06);
+}
+
+.fi-sidebar-header {
+    background: transparent !important;
+}
+
+.fi-sidebar-nav-item-button {
+    border-radius: 0.65rem;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.fi-sidebar-nav-item-button:hover {
+    transform: translateX(2px);
+}
+
+.fi-sidebar-nav-item-active .fi-sidebar-nav-item-button,
+.fi-sidebar-nav-item-button.fi-active {
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(124, 58, 237, 0.1));
+}
+
+/* ===== 顶栏 ===== */
+.fi-topbar > nav {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background-color: rgba(255, 255, 255, 0.82) !important;
+    border-bottom: 1px solid rgba(16, 24, 40, 0.06);
+}
+
+.dark .fi-topbar > nav {
+    background-color: rgba(17, 24, 39, 0.82) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ===== 卡片 / 区块 ===== */
+.fi-section,
+.fi-wi-widget > .fi-section {
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px -4px rgba(16, 24, 40, 0.06);
+}
+
+.fi-wi-stats-overview-stat {
+    border-radius: 1rem;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.fi-wi-stats-overview-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -10px rgba(16, 24, 40, 0.16);
+}
+
+/* ===== 表格 ===== */
+.fi-ta-ctn {
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px -4px rgba(16, 24, 40, 0.06);
+}
+
+.fi-ta-row {
+    transition: background-color 0.12s ease;
+}
+
+.fi-ta-header-cell {
+    white-space: nowrap;
+}
+
+/* ===== 表单控件 ===== */
+.fi-input-wrp,
+.fi-select-input,
+.fi-fo-file-upload {
+    border-radius: 0.65rem;
+}
+
+/* ===== 按钮 ===== */
+.fi-btn {
+    border-radius: 0.65rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fi-btn:active {
+    transform: translateY(1px);
+}
+
+.fi-btn-color-primary.fi-btn-size-md,
+.fi-btn-color-primary.fi-btn-size-lg {
+    box-shadow: 0 6px 16px -6px rgba(79, 70, 229, 0.45);
+}
+
+/* ===== 徽章 / 标签 ===== */
+.fi-badge {
+    border-radius: 9999px;
+    font-weight: 600;
+}
+
+/* ===== 模态框 ===== */
+.fi-modal-window {
+    border-radius: 1.1rem;
+}
+
+/* ===== 登录页 ===== */
+.fi-simple-layout {
+    background-color: #f5f6fa;
+    background-image:
+        radial-gradient(720px 340px at 85% -8%, rgba(124, 58, 237, 0.1), transparent 60%),
+        radial-gradient(640px 300px at 8% -8%, rgba(79, 70, 229, 0.1), transparent 55%);
+}
+
+.dark .fi-simple-layout {
+    background-color: rgb(17, 24, 39);
+}
+
+.fi-simple-main {
+    border-radius: 1.25rem;
+    box-shadow: 0 24px 60px -20px rgba(16, 24, 40, 0.2);
+}
+
+/* ===== 滚动条 ===== */
+.fi-sidebar-nav::-webkit-scrollbar,
+.fi-ta-content::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.fi-sidebar-nav::-webkit-scrollbar-thumb,
+.fi-ta-content::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(16, 24, 40, 0.16);
+}
+
+.dark .fi-sidebar-nav::-webkit-scrollbar-thumb,
+.dark .fi-ta-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
 }

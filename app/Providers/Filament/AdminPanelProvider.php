@@ -29,7 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->profile()
             ->brandName('管理后台')
             ->favicon(asset('favicon.svg'))
-            ->colors(['primary' => Color::Blue])
+            ->colors(['primary' => Color::Indigo])
             ->theme(asset('css/filament/admin/theme.css'))
             ->userMenuItems([
                 'profile' => MenuItem::make()->label('修改密码'),

@@ -143,15 +143,7 @@ if (! function_exists('delete_html_code')) {
      */
     function delete_html_code(string $str): string
     {
-        $str = trim($str); // 清除字符串两边的空格
-        $str = preg_replace("/\t/", '', $str); // 使用正则表达式替换内容，如：空格，换行，并将替换为空。
-        $str = preg_replace("/\r\n/", '', $str);
-        $str = preg_replace("/\r/", '', $str);
-        $str = preg_replace("/\n/", '', $str);
-        $str = preg_replace('/ /', '', $str);
-        $str = preg_replace('/  /', '', $str);  // 匹配html中的空格
-
-        return trim($str); // 返回字符串
+        return (string) preg_replace('/[\s　]+/u', '', trim($str));
     }
 }
 

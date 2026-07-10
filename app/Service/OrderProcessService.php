@@ -153,21 +153,12 @@ class OrderProcessService
         $order->save();
         $this->goodsService->inStockDecr($order->goods_id, $order->buy_amount);
 
-        $mailData = [
-            'created_at' => $order->created_at,
-            'product_name' => $order->goods->gd_name,
-            'webname' => lelexiao_config_get('text_logo', '乐消宝'),
-            'weburl' => config('app.url', 'http://localhost'),
-            'ord_info' => str_replace(PHP_EOL, '<br/>', $order->info),
-            'ord_title' => $order->title,
-            'order_id' => $order->order_sn,
-            'buy_amount' => $order->buy_amount,
-            'ord_price' => $order->actual_price,
-        ];
-        $tpl = $this->emailtplService->detailByToken('manual_send_manage_mail');
-        $mailBody = replace_mail_tpl($tpl, $mailData);
-        $manageMail = lelexiao_config_get('manage_email', '');
-        MailSend::dispatch($manageMail, $mailBody['tpl_name'], $mailBody['tpl_content']);
+        $this->sendOrderMail(
+            'manual_send_manage_mail',
+            lelexiao_config_get('manage_email', ''),
+            $order,
+            str_replace(PHP_EOL, '<br/>', $order->info)
+        );
 
         return $order;
     }
@@ -195,22 +186,28 @@ class OrderProcessService
 
         $this->carmisService->soldByIDS($ids);
 
-        $mailData = [
+        $this->sendOrderMail('card_send_user_email', $order->email, $order, implode('<br/>', $carmisInfo));
+
+        return $order;
+    }
+
+    /**
+     * 按邮件模板发送订单邮件.
+     */
+    private function sendOrderMail(string $tplToken, string $to, Order $order, string $ordInfo): void
+    {
+        $mailBody = replace_mail_tpl($this->emailtplService->detailByToken($tplToken), [
             'created_at' => $order->created_at,
             'product_name' => $order->goods->gd_name,
             'webname' => lelexiao_config_get('text_logo', '乐消宝'),
             'weburl' => config('app.url', 'http://localhost'),
-            'ord_info' => implode('<br/>', $carmisInfo),
+            'ord_info' => $ordInfo,
             'ord_title' => $order->title,
             'order_id' => $order->order_sn,
             'buy_amount' => $order->buy_amount,
             'ord_price' => $order->actual_price,
-        ];
-        $tpl = $this->emailtplService->detailByToken('card_send_user_email');
-        $mailBody = replace_mail_tpl($tpl, $mailData);
-        MailSend::dispatch($order->email, $mailBody['tpl_name'], $mailBody['tpl_content']);
-
-        return $order;
+        ]);
+        MailSend::dispatch($to, $mailBody['tpl_name'], $mailBody['tpl_content']);
     }
 
     /**

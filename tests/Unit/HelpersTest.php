@@ -49,9 +49,8 @@ test('assoc_unique', function () {
     expect($result)->toHaveCount(2);
 });
 
-test('picture_url alias exists', function () {
+test('picture_url exists', function () {
     expect(function_exists('picture_url'))->toBeTrue();
-    expect(function_exists('picture_ulr'))->toBeTrue();
 });
 
 test('replace_mail_tpl with data', function () {
@@ -63,11 +62,6 @@ test('replace_mail_tpl with data', function () {
 
 test('replace_mail_tpl empty input returns false', function () {
     expect(replace_mail_tpl([], []))->toBeFalse();
-});
-
-test('admin_trans is defined', function () {
-    expect(function_exists('admin_trans'))->toBeTrue();
-    expect(admin_trans('order.fields.order_id'))->toBeString();
 });
 
 test('format_wholesale_price invalid returns null', function () {

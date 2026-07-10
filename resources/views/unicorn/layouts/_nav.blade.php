@@ -6,7 +6,7 @@
                 <div class="header-left clearfix">
                     <div class="logo text-center d-none d-md-block">
                         <a href="/">
-                            <img src="{{ picture_ulr(lelexiao_config_get('img_logo')) }}" alt="{{ lelexiao_config_get('text_logo', '乐消宝') }}">
+                            <img src="{{ picture_url(lelexiao_config_get('img_logo')) }}" alt="{{ lelexiao_config_get('text_logo', '乐消宝') }}">
                         </a>
                     </div>
                 </div>

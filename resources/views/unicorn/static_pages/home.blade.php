@@ -145,7 +145,7 @@
                                                     @endif
                                                     <span class="goods-group-tag">{{ $group['gp_name'] }}</span>
                                                 </div>
-                                                <img src="{{ picture_ulr($goods['picture']) }}" class="card-img-top goods-cover" alt="{{ $goods['gd_name'] }}">
+                                                <img src="{{ picture_url($goods['picture']) }}" class="card-img-top goods-cover" alt="{{ $goods['gd_name'] }}">
                                                 <div class="card-body">
                                                     <h5 class="card-title goods-title">{{ $goods['gd_name'] }}</h5>
                                                     <div class="goods-quickline">
@@ -198,7 +198,7 @@
                                                     @endif
                                                     <span class="goods-group-tag">{{ $group['gp_name'] }}</span>
                                                 </div>
-                                                <img src="{{ picture_ulr($goods['picture']) }}" class="card-img-top goods-cover" alt="{{ $goods['gd_name'] }}">
+                                                <img src="{{ picture_url($goods['picture']) }}" class="card-img-top goods-cover" alt="{{ $goods['gd_name'] }}">
                                                 <div class="card-body">
                                                     <h5 class="card-title goods-title">{{ $goods['gd_name'] }}</h5>
                                                     <div class="goods-quickline">

@@ -9,7 +9,7 @@
                             <div class="row g-0">
                                 <div class="col-lg-4">
                                     <div class="buy-cover-panel">
-                                        <img src="{{ picture_ulr($picture) }}" class="card-img-top buy-cover-image" alt="{{ $gd_name }}">
+                                        <img src="{{ picture_url($picture) }}" class="card-img-top buy-cover-image" alt="{{ $gd_name }}">
                                         @if($type == \App\Models\Goods::AUTOMATIC_DELIVERY)
                                             <span class="badge bg-success goods-badge buy-badge">
                                                 <i class="ali-icon">&#xe7db;</i>

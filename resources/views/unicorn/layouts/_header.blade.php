@@ -14,7 +14,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $metaTitle }}">
     <meta property="og:description" content="{{ $metaDescription }}">
-    <meta property="og:image" content="{{ picture_ulr(lelexiao_config_get('img_logo')) }}">
+    <meta property="og:image" content="{{ picture_url(lelexiao_config_get('img_logo')) }}">
     @if(\request()->getScheme() == "https")
         <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
     @endif

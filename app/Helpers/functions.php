@@ -5,16 +5,6 @@ use Illuminate\Contracts\Routing\UrlGenerator;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
-if (! function_exists('admin_trans')) {
-    /**
-     * dcat-admin 兼容层 — 直接调用 Laravel 原生翻译.
-     */
-    function admin_trans(string $key): string
-    {
-        return __($key);
-    }
-}
-
 if (! function_exists('replace_mail_tpl')) {
 
     /**
@@ -271,14 +261,6 @@ if (! function_exists('picture_url')) {
         }
 
         return $file ? Storage::disk('admin')->url($file) : url('assets/common/images/default.jpg');
-    }
-}
-
-if (! function_exists('picture_ulr')) {
-    /** @deprecated Use picture_url() instead */
-    function picture_ulr($file, $getHost = false)
-    {
-        return picture_url($file, $getHost);
     }
 }
 

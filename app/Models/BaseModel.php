@@ -26,8 +26,8 @@ class BaseModel extends Model
     public static function getIsOpenMap()
     {
         return [
-            self::STATUS_OPEN => admin_trans('lelexiao.status_open'),
-            self::STATUS_CLOSE => admin_trans('lelexiao.status_close'),
+            self::STATUS_OPEN => __('lelexiao.status_open'),
+            self::STATUS_CLOSE => __('lelexiao.status_close'),
         ];
     }
 }

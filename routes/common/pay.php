@@ -13,11 +13,12 @@ Route::group(['prefix' => 'pay', 'middleware' => ['web', 'lelexiao.pay_gate_way'
 
     // Stripe 特殊路由
     Route::get('stripe/return_url', 'PaymentController@stripeReturn');
-    Route::get('stripe/check', 'PaymentController@stripeCheck');
     Route::post('stripe/charge', 'PaymentController@stripeCharge');
 
-    // 测试路由
-    Route::get('test/alipay-success/{orderSN}', 'PaymentController@testAlipaySuccess');
+    // 测试路由（仅限本地调试环境，防止生产环境被恶意标记订单已支付）
+    if (config('app.debug')) {
+        Route::get('test/alipay-success/{orderSN}', 'PaymentController@testAlipaySuccess');
+    }
 
     // 同步返回路由（命名路由）
     Route::get('paysapi/return_url', 'PaymentController@paysapiReturn')->name('paysapi-return');

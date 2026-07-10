@@ -10,7 +10,7 @@
         $metaTitle = isset($page_title) && trim((string) $page_title) !== '' ? trim($page_title) . ' | ' . $siteName : $siteName;
         $metaKeywords = trim((string) ($gd_keywords ?? '')) !== '' ? $gd_keywords : lelexiao_config_get('keywords', '乐消宝, 在线下单, 自动发货, 订单查询');
         $metaDescription = trim((string) ($gd_description ?? '')) !== '' ? $gd_description : lelexiao_config_get('description', '乐消宝提供更顺手的商品下单、支付确认与订单自助查询体验。');
-        $metaImage = $picture ?? picture_ulr(lelexiao_config_get('img_logo'));
+        $metaImage = $picture ?? picture_url(lelexiao_config_get('img_logo'));
     @endphp
     <title>{{ $metaTitle }}</title>
     <meta name="keywords" content="{{ $metaKeywords }}">

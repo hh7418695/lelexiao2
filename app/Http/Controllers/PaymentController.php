@@ -97,52 +97,38 @@ class PaymentController extends BaseController
     // === Stripe ===
     public function stripeCharge(Request $request)
     {
-        $gateway = $this->registry->resolve('stripe');
-
-        return $gateway->charge($request);
+        return $this->registry->resolve('stripe')->charge($request);
     }
 
     public function stripeReturn(Request $request)
     {
-        $gateway = $this->registry->resolve('stripe');
-
-        return $gateway->returnUrl($request);
+        return $this->registry->resolve('stripe')->returnUrl($request);
     }
 
     // === Return URL handlers ===
     public function paysapiReturn(Request $request)
     {
-        $gateway = $this->registry->resolve('pswx');
-
-        return $gateway->returnUrl($request);
+        return $this->registry->resolve('pswx')->returnUrl($request);
     }
 
     public function yipayReturn(Request $request)
     {
-        $gateway = $this->registry->resolve('yipay');
-
-        return $gateway->returnUrl($request);
+        return $this->registry->resolve('yipay')->returnUrl($request);
     }
 
     public function paypalReturn(Request $request)
     {
-        $gateway = $this->registry->resolve('paypal');
-
-        return $gateway->returnUrl($request);
+        return $this->registry->resolve('paypal')->returnUrl($request);
     }
 
     public function vpayReturn(Request $request)
     {
-        $gateway = $this->registry->resolve('vwx');
-
-        return $gateway->returnUrl($request);
+        return $this->registry->resolve('vwx')->returnUrl($request);
     }
 
     public function epusdtReturn(Request $request)
     {
-        $gateway = $this->registry->resolve('epusdt');
-
-        return $gateway->returnUrl($request);
+        return $this->registry->resolve('epusdt')->returnUrl($request);
     }
 
     // === Test ===
@@ -160,9 +146,4 @@ class PaymentController extends BaseController
             return 'fail';
         }
     }
-
-    /** @deprecated — keep old PayController routable methods temporarily */
-    public function checkOrder(string $orderSN) {}
-
-    public function loadGateWay(string $orderSN, string $payCheck) {}
 }

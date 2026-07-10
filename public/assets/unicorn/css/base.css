@@ -1,53 +1,121 @@
+/* ==========================================================
+   乐消宝 unicorn 主题 — 设计基座
+   设计令牌 + 全局排版
+   ========================================================== */
+
+:root {
+    /* 色板 */
+    --lx-ink: #101828;
+    --lx-ink-2: #344054;
+    --lx-muted: #667085;
+    --lx-faint: #98a2b3;
+
+    --lx-accent: #4f46e5;
+    --lx-accent-strong: #4338ca;
+    --lx-accent-soft: #eef2ff;
+    --lx-accent-grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+
+    --lx-success: #059669;
+    --lx-success-soft: #ecfdf5;
+    --lx-danger: #dc2626;
+    --lx-danger-soft: #fef2f2;
+    --lx-warn: #b45309;
+    --lx-warn-soft: #fffbeb;
+    --lx-info: #0369a1;
+    --lx-info-soft: #f0f9ff;
+
+    --lx-bg: #f5f6fa;
+    --lx-card: #ffffff;
+    --lx-panel: #f8f9fc;
+    --lx-border: rgba(16, 24, 40, 0.08);
+    --lx-border-strong: rgba(16, 24, 40, 0.16);
+
+    /* 圆角 */
+    --lx-radius-xl: 24px;
+    --lx-radius-lg: 18px;
+    --lx-radius-md: 14px;
+    --lx-radius-sm: 10px;
+
+    /* 阴影 */
+    --lx-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.06);
+    --lx-shadow-md: 0 6px 16px -4px rgba(16, 24, 40, 0.1), 0 2px 6px -2px rgba(16, 24, 40, 0.06);
+    --lx-shadow-lg: 0 20px 44px -12px rgba(16, 24, 40, 0.14), 0 8px 18px -8px rgba(16, 24, 40, 0.08);
+
+    /* 字体 */
+    --lx-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+        "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+    --lx-transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
 
 * {
     margin: 0;
     padding: 0;
-    /* css3盒子模型 */
     box-sizing: border-box;
 }
 
 em,
 i {
-    font-style: normal
+    font-style: normal;
 }
 
-
-
 li {
-    list-style: none
+    list-style: none;
 }
 
 img {
-    /* border 0 照顾低版本浏览器 如果 图片外面包含了链接会有边框的问题 */
     border: 0;
-
-    vertical-align: middle
+    vertical-align: middle;
 }
 
 button {
-
-    cursor: pointer
+    cursor: pointer;
 }
 
 a {
-    color: #666;
-    text-decoration: none
+    color: var(--lx-accent);
+    text-decoration: none;
+    transition: color var(--lx-transition);
+}
+
+a:hover {
+    color: var(--lx-accent-strong);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
 }
 
 button,
 input {
-    font-family: Microsoft YaHei, Heiti SC, tahoma, arial, Hiragino Sans GB, "\5B8B\4F53", sans-serif;
-    border: 0; 
+    border: 0;
     outline: none;
 }
 
 body {
     -webkit-font-smoothing: antialiased;
-    background-color: #fff;
-    font: 14px/1.5 Microsoft YaHei, Heiti SC, tahoma, arial, Hiragino Sans GB, "\5B8B\4F53", sans-serif;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: var(--lx-font);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--lx-ink);
+    background-color: var(--lx-bg);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.01em;
+    color: var(--lx-ink);
+}
+
+::selection {
+    background: var(--lx-accent-soft);
+    color: var(--lx-accent-strong);
 }
 
 .hide,
 .none {
-    display: none
+    display: none;
 }

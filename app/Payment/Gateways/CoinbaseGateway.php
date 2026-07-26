@@ -53,10 +53,41 @@ class CoinbaseGateway extends AbstractGateway
 
     public function notifyUrl(Request $request): NotifyResult
     {
-        $data = $request->all();
-        $orderSN = $data['event']['data']['metadata']['customer_id'] ?? '';
-        $tradeNo = $data['event']['data']['id'] ?? '';
+        // 原始请求体用于 HMAC 验签，必须在任何解析之前取得
+        $rawBody = $request->getContent();
+        $signature = (string) $request->header('X-CC-Webhook-Signature', '');
 
-        return $this->commonNotify($orderSN, '/pay/coinbase', $tradeNo, $this->orderService->detailOrderSN($orderSN)?->actual_price ?? 0);
+        $data = $request->json()->all();
+        $event = $data['event'] ?? [];
+
+        // 仅在最终确认事件发货，忽略 created/pending/failed 等
+        if (! in_array($event['type'] ?? '', ['charge:confirmed', 'charge:resolved'], true)) {
+            return NotifyResult::fail;
+        }
+
+        $orderSN = $event['data']['metadata']['customer_id'] ?? '';
+        $tradeNo = $event['data']['id'] ?? '';
+        $amount = (float) ($this->orderService->detailOrderSN($orderSN)?->actual_price ?? 0);
+
+        return $this->commonNotify(
+            $orderSN,
+            '/pay/coinbase',
+            $tradeNo,
+            $amount,
+            // Coinbase Commerce Webhook shared secret 存放于 merchant_pem 字段
+            fn ($payGateway) => $this->verifyWebhook($rawBody, $signature, (string) $payGateway->merchant_pem),
+        );
+    }
+
+    /**
+     * 校验 Coinbase Commerce Webhook 签名（HMAC-SHA256）.
+     */
+    private function verifyWebhook(string $rawBody, string $signature, string $sharedSecret): bool
+    {
+        if ($sharedSecret === '' || $signature === '') {
+            return false;
+        }
+
+        return hash_equals(hash_hmac('sha256', $rawBody, $sharedSecret), $signature);
     }
 }

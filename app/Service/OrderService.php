@@ -152,6 +152,20 @@ class OrderService
     }
 
     /**
+     * 通过订单号加行锁查询订单（须在事务内调用）.
+     *
+     * 用于支付完成等并发敏感场景，串行化对同一订单的处理，避免重复发货。
+     */
+    public function detailOrderSNForUpdate(string $orderSN): ?Order
+    {
+        return Order::query()
+            ->where('order_sn', $orderSN)
+            ->lockForUpdate()
+            ->with(['coupon', 'pay', 'goods'])
+            ->first();
+    }
+
+    /**
      * 根据订单号过期订单.
      */
     public function expiredOrderSN(string $orderSN): bool

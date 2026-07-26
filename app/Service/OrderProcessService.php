@@ -108,12 +108,18 @@ class OrderProcessService
     {
         DB::beginTransaction();
         try {
-            $order = $this->orderService->detailOrderSN($orderSN);
+            // 行锁串行化并发回调，防止重复发货
+            $order = $this->orderService->detailOrderSNForUpdate($orderSN);
             if (! $order) {
                 throw new \Exception(__('lelexiao.prompt.order_does_not_exist'));
             }
-            if ($order->status == Order::STATUS_COMPLETED) {
-                throw new \Exception(__('lelexiao.prompt.order_status_completed'));
+
+            // 幂等：订单一旦离开「待支付/过期」状态即视为已处理，重复回调直接返回，
+            // 避免重复扣库存、重复发货与重复通知。
+            if ($order->status >= Order::STATUS_PENDING) {
+                DB::commit();
+
+                return $order;
             }
 
             if (bccomp($order->actual_price, (string) $actualPrice, 2) != 0) {

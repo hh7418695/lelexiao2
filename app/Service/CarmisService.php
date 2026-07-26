@@ -15,9 +15,12 @@ class CarmisService
             return [];
         }
 
+        // lockForUpdate 须在事务内（processAuto 由 completedOrder 事务包裹）；
+        // 锁定选中的未售卡密行，避免并发订单选到同一批卡密导致超卖/重复发货。
         return Carmis::query()
             ->where('goods_id', $goodsID)
             ->where('status', Carmis::STATUS_UNSOLD)
+            ->lockForUpdate()
             ->take($amount)
             ->get()
             ->toArray();

@@ -11,6 +11,7 @@ use App\Models\Pay;
 use App\Service\OrderProcessService;
 use App\Service\OrderService;
 use App\Service\PayService;
+use Illuminate\Support\Facades\Log;
 
 abstract class AbstractGateway implements PaymentGatewayInterface
 {
@@ -50,26 +51,46 @@ abstract class AbstractGateway implements PaymentGatewayInterface
     }
 
     /**
-     * 通用异步通知处理：验证路由 → 完成订单.
+     * 通用异步通知处理：定位订单/网关 → 验签 → 完成订单.
+     *
+     * @param  callable|null  $verify  签名校验闭包 fn(Pay $payGateway, Order $order): bool；
+     *                                 返回 false 视为验签失败。异步通知必须传入，否则可被伪造。
      */
-    protected function commonNotify(string $orderSN, string $expectedRoute, string $tradeNo, float $amount): NotifyResult
-    {
+    protected function commonNotify(
+        string $orderSN,
+        string $expectedRoute,
+        string $tradeNo,
+        float $amount,
+        ?callable $verify = null,
+    ): NotifyResult {
         $order = $this->orderService->detailOrderSN($orderSN);
         if (! $order) {
+            Log::warning('payment.notify order not found', ['route' => $expectedRoute, 'order_sn' => $orderSN]);
+
             return NotifyResult::fail;
         }
         $payGateway = $this->payService->detail($order->pay_id);
-        if (! $payGateway) {
+        if (! $payGateway || $payGateway->pay_handleroute !== $expectedRoute) {
+            Log::warning('payment.notify gateway mismatch', ['route' => $expectedRoute, 'order_sn' => $orderSN]);
+
             return NotifyResult::fail;
         }
-        if ($payGateway->pay_handleroute !== $expectedRoute) {
+        if ($verify !== null && ! $verify($payGateway, $order)) {
+            Log::warning('payment.notify signature verify failed', ['route' => $expectedRoute, 'order_sn' => $orderSN]);
+
             return NotifyResult::fail;
         }
         try {
             $this->orderProcessService->completedOrder($orderSN, $amount, $tradeNo);
 
             return NotifyResult::success;
-        } catch (\Exception) {
+        } catch (\Throwable $e) {
+            Log::error('payment.notify complete failed', [
+                'route' => $expectedRoute,
+                'order_sn' => $orderSN,
+                'error' => $e->getMessage(),
+            ]);
+
             return NotifyResult::fail;
         }
     }

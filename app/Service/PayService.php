@@ -40,4 +40,15 @@ class PayService
             ->where('is_open', Pay::STATUS_OPEN)
             ->first();
     }
+
+    /**
+     * 通过处理路由查询启用的支付网关（用于无法从通知体定位商户的场景，如微信 v3）.
+     */
+    public function detailByHandleRoute(string $route): ?Pay
+    {
+        return Pay::query()
+            ->where('pay_handleroute', $route)
+            ->where('is_open', Pay::STATUS_OPEN)
+            ->first();
+    }
 }

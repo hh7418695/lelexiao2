@@ -62,38 +62,49 @@ class WechatGateway extends AbstractGateway
 
     public function notifyUrl(Request $request): NotifyResult
     {
-        $xml = file_get_contents('php://input');
-        $arr = json_decode(json_encode(simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NOCDATA)), true);
-        $oid = $arr['out_trade_no'] ?? '';
-        $order = $this->orderService->detailOrderSN($oid);
-        if (! $order) {
-            return NotifyResult::error;
-        }
+        // 微信 v3 通知体为加密 JSON，须先用商户 APIv3 密钥配置 SDK 才能验签解密；
+        // 由于商户信息在解密前不可得，按通知路由定位启用中的微信通道（单商户部署）。
+        $payGateway = $this->payService->detailByHandleRoute('/pay/wepay');
+        if (! $payGateway) {
+            $this->logNotifyReject('/pay/wepay', 'gateway_not_configured');
 
-        $payGateway = $this->payService->detail($order->pay_id);
-        if (! $payGateway || $payGateway->pay_handleroute !== '/pay/wepay') {
             return NotifyResult::fail;
         }
 
-        $config = [
+        Pay::config([
             'wechat' => ['default' => [
                 'mch_id' => $payGateway->merchant_key,
                 'mch_secret_key' => $payGateway->merchant_pem,
                 'mch_secret_cert' => '',
                 'mch_public_cert_path' => '',
+                'mode' => Pay::MODE_NORMAL,
             ]],
             'logger' => ['enable' => false],
-        ];
-        Pay::config($config);
+        ]);
 
         try {
+            // SDK 完成 v3 验签与解密，失败抛异常（fail-closed）
             $result = Pay::wechat()->callback();
-            $totalFee = bcdiv((string) $result->total_fee, '100', 2);
-            $this->orderProcessService->completedOrder($result->out_trade_no, (float) $totalFee, $result->transaction_id);
+
+            if (($result['trade_state'] ?? '') !== 'SUCCESS') {
+                return NotifyResult::fail;
+            }
+
+            $orderSN = (string) ($result['out_trade_no'] ?? '');
+            $order = $this->orderService->detailOrderSN($orderSN);
+            if (! $order || (int) $order->pay_id !== (int) $payGateway->id) {
+                $this->logNotifyReject('/pay/wepay', 'order_gateway_mismatch', $orderSN);
+
+                return NotifyResult::fail;
+            }
+
+            // v3 金额在 amount.total（单位：分）
+            $total = bcdiv((string) ($result['amount']['total'] ?? 0), '100', 2);
+            $this->orderProcessService->completedOrder($orderSN, (float) $total, (string) ($result['transaction_id'] ?? ''));
 
             return NotifyResult::success;
-        } catch (\Exception $e) {
-            Log::error('wechat.notify failed', ['order_sn' => $oid, 'error' => $e->getMessage()]);
+        } catch (\Throwable $e) {
+            Log::error('wechat.notify failed', ['error' => $e->getMessage()]);
 
             return NotifyResult::fail;
         }

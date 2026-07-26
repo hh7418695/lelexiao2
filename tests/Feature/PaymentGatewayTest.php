@@ -10,6 +10,7 @@ test('payment gateways resolve correctly', function (string $payway, string $cla
     ['zfbf2f', App\Payment\Gateways\AlipayGateway::class],
     ['aliweb', App\Payment\Gateways\AlipayGateway::class],
     ['wescan', App\Payment\Gateways\WechatGateway::class],
+    ['wepay', App\Payment\Gateways\WechatGateway::class],
     ['stripe', App\Payment\Gateways\StripeGateway::class],
     ['paypal', App\Payment\Gateways\PaypalGateway::class],
     ['coinbase', App\Payment\Gateways\CoinbaseGateway::class],

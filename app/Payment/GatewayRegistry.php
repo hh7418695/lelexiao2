@@ -27,6 +27,7 @@ class GatewayRegistry
         'alipayscan' => AlipayGateway::class,
         'aliweb' => AlipayGateway::class,
         'wescan' => WechatGateway::class,
+        'wepay' => WechatGateway::class,   // 微信 v3 异步通知路由（pay_handleroute=/pay/wepay）
         'stripe' => StripeGateway::class,
         'paypal' => PaypalGateway::class,
         'coinbase' => CoinbaseGateway::class,

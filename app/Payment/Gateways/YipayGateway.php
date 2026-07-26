@@ -54,7 +54,9 @@ class YipayGateway extends AbstractGateway
         }
 
         $sign = $this->sign($data, $payGateway->merchant_pem);
-        if (empty($data['trade_no']) || $sign !== ($data['sign'] ?? '')) {
+        if (empty($data['trade_no']) || ! hash_equals($sign, (string) ($data['sign'] ?? ''))) {
+            $this->logNotifyReject('/pay/yipay', 'sign_mismatch', $data['out_trade_no'] ?? null);
+
             return NotifyResult::fail;
         }
 

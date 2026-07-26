@@ -7,6 +7,7 @@ use App\Contracts\PaymentResponse;
 use App\Exceptions\RuleValidationException;
 use App\Payment\AbstractGateway;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Yansongda\Pay\Pay;
 
 class AlipayGateway extends AbstractGateway
@@ -102,12 +103,17 @@ class AlipayGateway extends AbstractGateway
 
         try {
             $result = Pay::alipay()->callback();
-            if ($result->trade_status == 'TRADE_SUCCESS' || $result->trade_status == 'TRADE_FINISHED') {
+            if ($result->trade_status === 'TRADE_SUCCESS' || $result->trade_status === 'TRADE_FINISHED') {
                 $this->orderProcessService->completedOrder($result->out_trade_no, $result->total_amount, $result->trade_no);
+
+                return NotifyResult::success;
             }
 
-            return NotifyResult::success;
-        } catch (\Exception) {
+            // 非成功交易状态（如 WAIT_BUYER_PAY / 交易关闭）不完成订单，回 fail 交由支付宝按需重试
+            return NotifyResult::fail;
+        } catch (\Exception $e) {
+            Log::error('alipay.notify failed', ['order_sn' => $orderSN, 'error' => $e->getMessage()]);
+
             return NotifyResult::fail;
         }
     }

@@ -52,7 +52,9 @@ class PaysapiGateway extends AbstractGateway
         }
 
         $temps = md5(($data['orderid'] ?? '').($data['orderuid'] ?? '').($data['paysapi_id'] ?? '').($data['price'] ?? '').($data['realprice'] ?? '').$payGateway->merchant_pem);
-        if ($temps != ($data['key'] ?? '')) {
+        if (! hash_equals($temps, (string) ($data['key'] ?? ''))) {
+            $this->logNotifyReject('/pay/paysapi', 'key_mismatch', $data['orderid'] ?? null);
+
             return NotifyResult::fail;
         }
 

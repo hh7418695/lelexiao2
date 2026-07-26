@@ -96,6 +96,18 @@ abstract class AbstractGateway implements PaymentGatewayInterface
     }
 
     /**
+     * 记录一次异步通知被拒绝（验签失败、订单/网关不匹配等）.
+     */
+    protected function logNotifyReject(string $route, string $reason, ?string $orderSN = null): void
+    {
+        Log::warning('payment.notify rejected', [
+            'route' => $route,
+            'reason' => $reason,
+            'order_sn' => $orderSN,
+        ]);
+    }
+
+    /**
      * 渲染二维码支付页面.
      */
     protected function renderQrPay(array $result): PaymentResponse

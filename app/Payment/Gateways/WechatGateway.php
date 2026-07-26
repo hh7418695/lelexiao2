@@ -7,6 +7,7 @@ use App\Contracts\PaymentResponse;
 use App\Exceptions\RuleValidationException;
 use App\Payment\AbstractGateway;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Yansongda\Pay\Pay;
 
 class WechatGateway extends AbstractGateway
@@ -91,7 +92,9 @@ class WechatGateway extends AbstractGateway
             $this->orderProcessService->completedOrder($result->out_trade_no, (float) $totalFee, $result->transaction_id);
 
             return NotifyResult::success;
-        } catch (\Exception) {
+        } catch (\Exception $e) {
+            Log::error('wechat.notify failed', ['order_sn' => $oid, 'error' => $e->getMessage()]);
+
             return NotifyResult::fail;
         }
     }

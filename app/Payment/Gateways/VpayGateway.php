@@ -52,7 +52,9 @@ class VpayGateway extends AbstractGateway
             .($data['price'] ?? '').($data['reallyPrice'] ?? '').$payGateway->merchant_id
         );
 
-        if ($sign !== ($data['sign'] ?? '')) {
+        if (! hash_equals($sign, (string) ($data['sign'] ?? ''))) {
+            $this->logNotifyReject('/pay/vpay', 'sign_mismatch', $data['param'] ?? null);
+
             return NotifyResult::fail;
         }
 

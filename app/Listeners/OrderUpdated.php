@@ -6,29 +6,40 @@ use App\Events\OrderUpdated as OrderUpdatedEvent;
 use App\Jobs\MailSend;
 use App\Models\Emailtpl;
 use App\Models\Order;
+use Illuminate\Contracts\Queue\ShouldQueue;
 
-class OrderUpdated
+class OrderUpdated implements ShouldQueue
 {
-    /**
-     * Create the event listener.
-     *
-     * @return void
-     */
-    public function __construct()
-    {
-        //
-    }
+    /** 人工处理订单：状态 → 邮件模板标识 */
+    private const STATUS_TEMPLATE = [
+        Order::STATUS_PENDING => 'pending_order',
+        Order::STATUS_COMPLETED => 'completed_order',
+        Order::STATUS_FAILURE => 'failed_order',
+    ];
 
     /**
      * Handle the event.
      *
-     * @param  object  $event
-     * @return void
+     * 异步执行（ShouldQueue），不占用支付完成事务，模板缺失也不会影响订单流程。
      */
-    public function handle(OrderUpdatedEvent $event)
+    public function handle(OrderUpdatedEvent $event): void
     {
+        // 仅人工处理订单在状态变更时向顾客推送
+        if ($event->order->type != Order::MANUAL_PROCESSING) {
+            return;
+        }
+
+        $token = self::STATUS_TEMPLATE[$event->order->status] ?? null;
+        if ($token === null) {
+            return;
+        }
+
+        $mailtpl = Emailtpl::query()->where('tpl_token', $token)->first();
+        if (! $mailtpl) {
+            return;
+        }
+
         $sysCache = cache('system-setting');
-        // 当代充商品状态，将会对顾客进行订单内容推送
         $order = [
             'created_at' => date('Y-m-d H:i'),
             'ord_title' => $event->order->title,
@@ -36,26 +47,10 @@ class OrderUpdated
             'weburl' => config('app.url'),
             'order_id' => $event->order->order_sn,
             'ord_price' => $event->order->actual_price,
-            'ord_info' => str_replace(PHP_EOL, '<br/>', $event->order->info),
+            'ord_info' => str_replace(PHP_EOL, '<br/>', (string) $event->order->info),
         ];
-        $to = $event->order->email;
-        // 邮件
-        if ($event->order->type == Order::MANUAL_PROCESSING) {
-            switch ($event->order->status) {
-                case Order::STATUS_PENDING:
-                    $mailtpl = Emailtpl::query()->where('tpl_token', 'pending_order')->first()->toArray();
-                    self::sendMailToOrderStatus($mailtpl, $order, $to);
-                    break;
-                case Order::STATUS_COMPLETED:
-                    $mailtpl = Emailtpl::query()->where('tpl_token', 'completed_order')->first()->toArray();
-                    self::sendMailToOrderStatus($mailtpl, $order, $to);
-                    break;
-                case Order::STATUS_FAILURE:
-                    $mailtpl = Emailtpl::query()->where('tpl_token', 'failed_order')->first()->toArray();
-                    self::sendMailToOrderStatus($mailtpl, $order, $to);
-                    break;
-            }
-        }
+
+        self::sendMailToOrderStatus($mailtpl->toArray(), $order, $event->order->email);
     }
 
     /**

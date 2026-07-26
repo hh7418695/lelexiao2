@@ -76,11 +76,14 @@ class GoodsService
     }
 
     /**
-     * 库存减去.
+     * 库存减去（带下限保护，库存不足时不扣减）.
      */
     public function inStockDecr(int $id, int $number = 1): bool
     {
-        return (bool) Goods::query()->where('id', $id)->decrement('in_stock', $number);
+        return (bool) Goods::query()
+            ->where('id', $id)
+            ->where('in_stock', '>=', $number)
+            ->decrement('in_stock', $number);
     }
 
     /**

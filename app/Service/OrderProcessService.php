@@ -16,6 +16,7 @@ use App\Models\Goods;
 use App\Models\Order;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 /**
@@ -95,9 +96,14 @@ class OrderProcessService
             DB::commit();
 
             return $order;
-        } catch (\Exception $e) {
+        } catch (RuleValidationException $e) {
             DB::rollBack();
-            throw new RuleValidationException($e->getMessage());
+            throw $e;
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            // 记录真实错误（含 DB 异常），对用户仅暴露通用提示，避免泄露内部细节
+            Log::error('order.create failed', ['goods_id' => $req->goods->id, 'error' => $e->getMessage()]);
+            throw new RuleValidationException(__('lelexiao.prompt.server_illegal_request'));
         }
     }
 

@@ -58,7 +58,9 @@ class MapayGateway extends AbstractGateway
         }
 
         $query = signquery_string($data);
-        if (empty($data['pay_no']) || md5($query.$payGateway->merchant_pem) != ($data['sign'] ?? '')) {
+        if (empty($data['pay_no']) || ! hash_equals(md5($query.$payGateway->merchant_pem), (string) ($data['sign'] ?? ''))) {
+            $this->logNotifyReject('/pay/mapay', 'sign_mismatch', $data['pay_id'] ?? null);
+
             return NotifyResult::fail;
         }
 

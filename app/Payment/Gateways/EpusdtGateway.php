@@ -55,7 +55,9 @@ class EpusdtGateway extends AbstractGateway
         }
 
         $signature = $this->sign($data, $payGateway->merchant_id);
-        if (($data['signature'] ?? '') !== $signature) {
+        if (! hash_equals($signature, (string) ($data['signature'] ?? ''))) {
+            $this->logNotifyReject('/pay/epusdt', 'sign_mismatch', $orderSN);
+
             return NotifyResult::fail;
         }
 

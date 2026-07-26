@@ -58,7 +58,9 @@ class PayjsGateway extends AbstractGateway
 
         $notifyData = $request->all();
         $sign = $this->sign($notifyData, $payGateway->merchant_pem);
-        if (($notifyData['sign'] ?? '') !== $sign) {
+        if (! hash_equals($sign, (string) ($notifyData['sign'] ?? ''))) {
+            $this->logNotifyReject('/pay/payjs', 'sign_mismatch', $orderSN);
+
             return NotifyResult::fail;
         }
 

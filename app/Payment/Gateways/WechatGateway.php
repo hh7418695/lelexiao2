@@ -4,13 +4,15 @@ namespace App\Payment\Gateways;
 
 use App\Contracts\NotifyResult;
 use App\Contracts\PaymentResponse;
+use App\Contracts\ProvidesCustomAck;
 use App\Exceptions\RuleValidationException;
 use App\Payment\AbstractGateway;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Symfony\Component\HttpFoundation\Response;
 use Yansongda\Pay\Pay;
 
-class WechatGateway extends AbstractGateway
+class WechatGateway extends AbstractGateway implements ProvidesCustomAck
 {
     public function gateway(string $payway, string $orderSN): PaymentResponse
     {
@@ -87,6 +89,18 @@ class WechatGateway extends AbstractGateway
 
             return NotifyResult::fail;
         }
+    }
+
+    /**
+     * 微信 v3 要求的应答格式：成功 200 + code=SUCCESS，失败 5xx + code=FAIL（触发重试）.
+     */
+    public function ackResponse(NotifyResult $result): Response
+    {
+        if ($result === NotifyResult::success) {
+            return response()->json(['code' => 'SUCCESS', 'message' => '成功'], 200);
+        }
+
+        return response()->json(['code' => 'FAIL', 'message' => '失败'], 500);
     }
 
     /**

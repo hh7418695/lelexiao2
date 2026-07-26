@@ -8,6 +8,7 @@ use App\Models\Pay;
 use App\Payment\Gateways\CoinbaseGateway;
 use App\Payment\Gateways\PaypalGateway;
 use App\Payment\Gateways\StripeGateway;
+use App\Payment\Gateways\WechatGateway;
 use App\Service\OrderProcessService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
@@ -156,3 +157,15 @@ test('completedOrder rejects amount mismatch', function () {
     $svc = app(OrderProcessService::class);
     $svc->completedOrder($order->order_sn, 5.00, 'wrong-amount');
 })->throws(RuleValidationException::class);
+
+test('Wechat provides v3-compliant JSON ack', function () {
+    $gateway = app(WechatGateway::class);
+
+    $ok = $gateway->ackResponse(NotifyResult::success);
+    expect($ok->getStatusCode())->toBe(200);
+    expect($ok->getData(true))->toBe(['code' => 'SUCCESS', 'message' => '成功']);
+
+    $bad = $gateway->ackResponse(NotifyResult::fail);
+    expect($bad->getStatusCode())->toBe(500);
+    expect($bad->getData(true)['code'])->toBe('FAIL');
+});

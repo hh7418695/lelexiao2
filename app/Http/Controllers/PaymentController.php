@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Contracts\PaymentResponseType;
+use App\Contracts\ProvidesCustomAck;
 use App\Exceptions\RuleValidationException;
 use App\Models\Order;
 use App\Payment\GatewayRegistry;
@@ -48,12 +49,18 @@ class PaymentController extends BaseController
     /**
      * 统一异步通知入口.
      */
-    public function notify(string $payway, Request $request): string
+    public function notify(string $payway, Request $request)
     {
         try {
             $gateway = $this->registry->resolve($payway);
+            $result = $gateway->notifyUrl($request);
 
-            return $gateway->notifyUrl($request)->value;
+            // 需自定义 ACK 格式的网关（如微信 v3 JSON）优先走其应答
+            if ($gateway instanceof ProvidesCustomAck) {
+                return $gateway->ackResponse($result);
+            }
+
+            return $result->value;
         } catch (\Exception) {
             return 'fail';
         }

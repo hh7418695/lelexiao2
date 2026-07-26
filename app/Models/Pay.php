@@ -14,6 +14,10 @@ class Pay extends BaseModel
         'is_open' => 'boolean',
         'pay_method' => 'integer',
         'pay_client' => 'integer',
+        // 商户凭据静态加密（读取时透明解密，网关代码无需改动）
+        'merchant_id' => 'encrypted',
+        'merchant_key' => 'encrypted',
+        'merchant_pem' => 'encrypted',
     ];
 
     /**

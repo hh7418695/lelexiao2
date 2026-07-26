@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\EncryptedOrPlain;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Pay extends BaseModel
@@ -14,10 +15,13 @@ class Pay extends BaseModel
         'is_open' => 'boolean',
         'pay_method' => 'integer',
         'pay_client' => 'integer',
-        // 商户凭据静态加密（读取时透明解密，网关代码无需改动）
-        'merchant_id' => 'encrypted',
-        'merchant_key' => 'encrypted',
-        'merchant_pem' => 'encrypted',
+        // 商户凭据静态加密（读取透明解密，网关代码无需改动）。
+        // 使用容错 cast：兼容 install.sql 明文种子与历史明文，逐步加密，避免部署即崩。
+        'merchant_id' => EncryptedOrPlain::class,
+        'merchant_key' => EncryptedOrPlain::class,
+        'merchant_pem' => EncryptedOrPlain::class,
+        'merchant_cert' => EncryptedOrPlain::class,
+        'merchant_private_key' => EncryptedOrPlain::class,
     ];
 
     /**

@@ -17,22 +17,10 @@ class WechatGateway extends AbstractGateway
         try {
             $this->loadGateWay($orderSN, $payway);
 
-            $config = [
-                'wechat' => [
-                    'default' => [
-                        'mch_id' => $this->payGateway->merchant_key,
-                        'mch_secret_key' => $this->payGateway->merchant_pem,
-                        'mch_secret_cert' => '',
-                        'mch_public_cert_path' => '',
-                        'notify_url' => url($this->payGateway->pay_handleroute.'/notify_url'),
-                        'mode' => Pay::MODE_NORMAL,
-                    ],
-                ],
-                'logger' => ['enable' => false],
-                'http' => ['timeout' => 10.0, 'connect_timeout' => 10.0],
-            ];
-
-            Pay::config($config);
+            Pay::config($this->buildConfig(
+                $this->payGateway,
+                notifyUrl: url($this->payGateway->pay_handleroute.'/notify_url'),
+            ));
 
             $order = [
                 'out_trade_no' => $this->order->order_sn,
@@ -71,16 +59,7 @@ class WechatGateway extends AbstractGateway
             return NotifyResult::fail;
         }
 
-        Pay::config([
-            'wechat' => ['default' => [
-                'mch_id' => $payGateway->merchant_key,
-                'mch_secret_key' => $payGateway->merchant_pem,
-                'mch_secret_cert' => '',
-                'mch_public_cert_path' => '',
-                'mode' => Pay::MODE_NORMAL,
-            ]],
-            'logger' => ['enable' => false],
-        ]);
+        Pay::config($this->buildConfig($payGateway));
 
         try {
             // SDK 完成 v3 验签与解密，失败抛异常（fail-closed）
@@ -108,5 +87,32 @@ class WechatGateway extends AbstractGateway
 
             return NotifyResult::fail;
         }
+    }
+
+    /**
+     * 构建微信 v3 SDK 配置.
+     *
+     * 字段映射：merchant_key=商户号(mch_id)，merchant_pem=APIv3 密钥，
+     * merchant_cert=商户证书 apiclient_cert.pem，merchant_private_key=商户私钥 apiclient_key.pem。
+     * yansongda v3 的证书项既接受文件路径也接受 PEM 内容本身；平台证书由 SDK 自动下载。
+     */
+    private function buildConfig(\App\Models\Pay $payGateway, ?string $notifyUrl = null): array
+    {
+        $default = [
+            'mch_id' => $payGateway->merchant_key,
+            'mch_secret_key' => $payGateway->merchant_pem,
+            'mch_secret_cert' => $payGateway->merchant_private_key ?: '',
+            'mch_public_cert_path' => $payGateway->merchant_cert ?: '',
+            'mode' => Pay::MODE_NORMAL,
+        ];
+        if ($notifyUrl !== null) {
+            $default['notify_url'] = $notifyUrl;
+        }
+
+        return [
+            'wechat' => ['default' => $default],
+            'logger' => ['enable' => false],
+            'http' => ['timeout' => 10.0, 'connect_timeout' => 10.0],
+        ];
     }
 }

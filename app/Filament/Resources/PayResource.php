@@ -33,6 +33,14 @@ class PayResource extends Resource
             TextInput::make('merchant_id')->label('商户ID'),
             Textarea::make('merchant_key')->label('商户KEY'),
             Textarea::make('merchant_pem')->label('商户密钥')->required(),
+            Textarea::make('merchant_cert')
+                ->label('商户证书 apiclient_cert.pem（仅微信 v3）')
+                ->helperText('粘贴证书 PEM 内容，其它支付通道留空')
+                ->rows(4),
+            Textarea::make('merchant_private_key')
+                ->label('商户私钥 apiclient_key.pem（仅微信 v3）')
+                ->helperText('粘贴私钥 PEM 内容，其它支付通道留空')
+                ->rows(4),
             TextInput::make('pay_handleroute')->label('处理路由')->required(),
             Toggle::make('is_open')->label('启用')->default(true),
         ]);

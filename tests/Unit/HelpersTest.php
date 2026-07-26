@@ -1,8 +1,9 @@
 <?php
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
-uses(\Tests\TestCase::class);
+uses(TestCase::class);
 uses(RefreshDatabase::class);
 
 test('md5_signquery', function () {
@@ -59,9 +60,9 @@ test('replace_mail_tpl empty input returns false', function () {
 });
 
 test('format_wholesale_price invalid returns null', function () {
-    expect(format_wholesale_price("invalid"))->toBeNull();
+    expect(format_wholesale_price('invalid'))->toBeNull();
 });
 
 test('format_charge_input invalid returns null', function () {
-    expect(format_charge_input("invalid"))->toBeNull();
+    expect(format_charge_input('invalid'))->toBeNull();
 });

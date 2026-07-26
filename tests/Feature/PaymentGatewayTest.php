@@ -1,42 +1,56 @@
 <?php
 
+use App\Contracts\NotifyResult;
+use App\Contracts\PaymentResponseType;
+use App\Exceptions\RuleValidationException;
 use App\Payment\GatewayRegistry;
+use App\Payment\Gateways\AlipayGateway;
+use App\Payment\Gateways\CoinbaseGateway;
+use App\Payment\Gateways\EpusdtGateway;
+use App\Payment\Gateways\MapayGateway;
+use App\Payment\Gateways\PayjsGateway;
+use App\Payment\Gateways\PaypalGateway;
+use App\Payment\Gateways\PaysapiGateway;
+use App\Payment\Gateways\StripeGateway;
+use App\Payment\Gateways\VpayGateway;
+use App\Payment\Gateways\WechatGateway;
+use App\Payment\Gateways\YipayGateway;
 
 test('payment gateways resolve correctly', function (string $payway, string $class) {
     $registry = app(GatewayRegistry::class);
     $gateway = $registry->resolve($payway);
     expect($gateway)->toBeInstanceOf($class);
 })->with([
-    ['zfbf2f', App\Payment\Gateways\AlipayGateway::class],
-    ['aliweb', App\Payment\Gateways\AlipayGateway::class],
-    ['wescan', App\Payment\Gateways\WechatGateway::class],
-    ['wepay', App\Payment\Gateways\WechatGateway::class],
-    ['stripe', App\Payment\Gateways\StripeGateway::class],
-    ['paypal', App\Payment\Gateways\PaypalGateway::class],
-    ['coinbase', App\Payment\Gateways\CoinbaseGateway::class],
-    ['epusdt', App\Payment\Gateways\EpusdtGateway::class],
-    ['mqq', App\Payment\Gateways\MapayGateway::class],
-    ['mzfb', App\Payment\Gateways\MapayGateway::class],
-    ['pswx', App\Payment\Gateways\PaysapiGateway::class],
-    ['payjswescan', App\Payment\Gateways\PayjsGateway::class],
-    ['vwx', App\Payment\Gateways\VpayGateway::class],
-    ['yipay', App\Payment\Gateways\YipayGateway::class],
+    ['zfbf2f', AlipayGateway::class],
+    ['aliweb', AlipayGateway::class],
+    ['wescan', WechatGateway::class],
+    ['wepay', WechatGateway::class],
+    ['stripe', StripeGateway::class],
+    ['paypal', PaypalGateway::class],
+    ['coinbase', CoinbaseGateway::class],
+    ['epusdt', EpusdtGateway::class],
+    ['mqq', MapayGateway::class],
+    ['mzfb', MapayGateway::class],
+    ['pswx', PaysapiGateway::class],
+    ['payjswescan', PayjsGateway::class],
+    ['vwx', VpayGateway::class],
+    ['yipay', YipayGateway::class],
 ]);
 
 test('unknown gateway throws exception', function () {
     $registry = app(GatewayRegistry::class);
     $registry->resolve('nonexistent');
-})->throws(\App\Exceptions\RuleValidationException::class);
+})->throws(RuleValidationException::class);
 
 test('notify result enum values', function () {
-    expect(\App\Contracts\NotifyResult::success->value)->toBe('success');
-    expect(\App\Contracts\NotifyResult::fail->value)->toBe('fail');
-    expect(\App\Contracts\NotifyResult::error->value)->toBe('error');
-    expect(\App\Contracts\NotifyResult::ok->value)->toBe('ok');
+    expect(NotifyResult::success->value)->toBe('success');
+    expect(NotifyResult::fail->value)->toBe('fail');
+    expect(NotifyResult::error->value)->toBe('error');
+    expect(NotifyResult::ok->value)->toBe('ok');
 });
 
 test('payment response types', function () {
-    expect(\App\Contracts\PaymentResponseType::View->value)->toBe('view');
-    expect(\App\Contracts\PaymentResponseType::Redirect->value)->toBe('redirect');
-    expect(\App\Contracts\PaymentResponseType::Html->value)->toBe('html');
+    expect(PaymentResponseType::View->value)->toBe('view');
+    expect(PaymentResponseType::Redirect->value)->toBe('redirect');
+    expect(PaymentResponseType::Html->value)->toBe('html');
 });

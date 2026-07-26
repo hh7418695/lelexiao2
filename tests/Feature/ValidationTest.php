@@ -5,7 +5,7 @@ test('order SN validation rejects XSS', function () {
 });
 
 test('order SN validation rejects SQL injection', function () {
-    expect(preg_match("/^[A-Za-z0-9]{6,50}$/", "'; DROP TABLE orders; --"))->toBe(0);
+    expect(preg_match('/^[A-Za-z0-9]{6,50}$/', "'; DROP TABLE orders; --"))->toBe(0);
 });
 
 test('order SN validation accepts valid', function () {

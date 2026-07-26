@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Middleware\LelexiaoBoot;
 use App\Http\Middleware\InstallCheck;
+use App\Http\Middleware\LelexiaoBoot;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 

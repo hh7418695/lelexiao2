@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\GoodsGroup;
 use App\Models\Goods;
+use App\Models\GoodsGroup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);

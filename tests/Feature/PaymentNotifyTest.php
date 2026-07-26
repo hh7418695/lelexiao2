@@ -1,12 +1,13 @@
 <?php
 
+use App\Contracts\NotifyResult;
 use App\Payment\Gateways\AlipayGateway;
+use App\Payment\Gateways\EpusdtGateway;
 use App\Payment\Gateways\MapayGateway;
+use App\Payment\Gateways\PayjsGateway;
+use App\Payment\Gateways\PaysapiGateway;
 use App\Payment\Gateways\VpayGateway;
 use App\Payment\Gateways\YipayGateway;
-use App\Payment\Gateways\PayjsGateway;
-use App\Payment\Gateways\EpusdtGateway;
-use App\Payment\Gateways\PaysapiGateway;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 
@@ -16,7 +17,7 @@ test('Alipay notify returns error for invalid request', function () {
     $gateway = app(AlipayGateway::class);
     $request = Request::create('/pay/alipay/notify_url', 'POST', ['out_trade_no' => 'XXXX']);
     $result = $gateway->notifyUrl($request);
-    expect($result)->toBe(\App\Contracts\NotifyResult::error);
+    expect($result)->toBe(NotifyResult::error);
 });
 
 test('Mapay notify validates signature', function () {
@@ -25,7 +26,7 @@ test('Mapay notify validates signature', function () {
         'pay_id' => 'BAD_SIGN_DATA', 'sign' => 'invalid_sign',
     ]);
     $result = $gateway->notifyUrl($request);
-    expect($result)->toBe(\App\Contracts\NotifyResult::fail);
+    expect($result)->toBe(NotifyResult::fail);
 });
 
 test('Vpay notify validates signature', function () {
@@ -34,7 +35,7 @@ test('Vpay notify validates signature', function () {
         'param' => 'INVALID_PARAM', 'payId' => '123', 'type' => '1', 'price' => '1.00', 'reallyPrice' => '1.00', 'sign' => 'bad_md5',
     ]);
     $result = $gateway->notifyUrl($request);
-    expect($result)->toBe(\App\Contracts\NotifyResult::fail);
+    expect($result)->toBe(NotifyResult::fail);
 });
 
 test('Yipay notify validates signature', function () {
@@ -43,7 +44,7 @@ test('Yipay notify validates signature', function () {
         'out_trade_no' => 'MISSING_ORDER', 'sign' => 'bad_md5',
     ]);
     $result = $gateway->notifyUrl($request);
-    expect($result)->toBe(\App\Contracts\NotifyResult::fail);
+    expect($result)->toBe(NotifyResult::fail);
 });
 
 test('Payjs notify validates signature', function () {
@@ -52,7 +53,7 @@ test('Payjs notify validates signature', function () {
         'out_trade_no' => 'NOT_FOUND', 'sign' => 'bad_sign',
     ]);
     $result = $gateway->notifyUrl($request);
-    expect($result)->toBe(\App\Contracts\NotifyResult::error);
+    expect($result)->toBe(NotifyResult::error);
 });
 
 test('Epusdt notify validates signature', function () {
@@ -61,12 +62,12 @@ test('Epusdt notify validates signature', function () {
         'order_id' => 'NOT_FOUND', 'signature' => 'bad_sig', 'amount' => 1, 'trade_id' => 't1',
     ]);
     $result = $gateway->notifyUrl($request);
-    expect($result)->toBe(\App\Contracts\NotifyResult::fail);
+    expect($result)->toBe(NotifyResult::fail);
 });
 
 test('Paysapi notify validates key', function () {
     $gateway = app(PaysapiGateway::class);
     $request = Request::create('/pay/paysapi/notify_url', 'POST', ['orderid' => 'BAD', 'key' => 'wrong']);
     $result = $gateway->notifyUrl($request);
-    expect($result)->toBe(\App\Contracts\NotifyResult::error);
+    expect($result)->toBe(NotifyResult::error);
 });

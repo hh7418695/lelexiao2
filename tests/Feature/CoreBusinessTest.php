@@ -1,7 +1,9 @@
 <?php
 
 use App\DTO\CreateOrderRequest;
+use App\Models\BaseModel;
 use App\Models\Goods;
+use App\Models\Order;
 
 test('create order request dto', function () {
     $goods = new Goods;
@@ -27,13 +29,13 @@ test('create order request dto', function () {
 });
 
 test('model constants', function () {
-    expect(\App\Models\BaseModel::STATUS_OPEN)->toBe(1);
-    expect(\App\Models\BaseModel::STATUS_CLOSE)->toBe(0);
-    expect(\App\Models\Order::STATUS_WAIT_PAY)->toBe(1);
-    expect(\App\Models\Order::STATUS_COMPLETED)->toBe(4);
-    expect(\App\Models\Order::STATUS_EXPIRED)->toBe(-1);
-    expect(\App\Models\Goods::AUTOMATIC_DELIVERY)->toBe(1);
-    expect(\App\Models\Goods::MANUAL_PROCESSING)->toBe(2);
+    expect(BaseModel::STATUS_OPEN)->toBe(1);
+    expect(BaseModel::STATUS_CLOSE)->toBe(0);
+    expect(Order::STATUS_WAIT_PAY)->toBe(1);
+    expect(Order::STATUS_COMPLETED)->toBe(4);
+    expect(Order::STATUS_EXPIRED)->toBe(-1);
+    expect(Goods::AUTOMATIC_DELIVERY)->toBe(1);
+    expect(Goods::MANUAL_PROCESSING)->toBe(2);
 });
 
 test('critical routes are registered', function () {

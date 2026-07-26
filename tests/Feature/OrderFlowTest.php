@@ -1,6 +1,7 @@
 <?php
 
 use App\DTO\CreateOrderRequest;
+use App\Models\Coupon;
 use App\Models\Goods;
 
 test('CreateOrderRequest DTO construction', function () {
@@ -29,7 +30,7 @@ test('CreateOrderRequest with coupon and other fields', function () {
     $goods->actual_price = 99.00;
     $goods->type = Goods::MANUAL_PROCESSING;
 
-    $coupon = new \App\Models\Coupon;
+    $coupon = new Coupon;
     $coupon->discount = 20.00;
 
     $dto = new CreateOrderRequest(

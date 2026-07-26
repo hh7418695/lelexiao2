@@ -1,15 +1,15 @@
 <?php
 
+use App\Models\Carmis;
+use App\Models\Coupon;
+use App\Models\Emailtpl;
+use App\Models\Goods;
+use App\Models\GoodsGroup;
 use App\Service\CarmisService;
 use App\Service\CouponService;
 use App\Service\EmailtplService;
 use App\Service\GoodsService;
 use App\Service\PayService;
-use App\Models\GoodsGroup;
-use App\Models\Goods;
-use App\Models\Carmis;
-use App\Models\Coupon;
-use App\Models\Emailtpl;
 
 test('GoodsService::detail returns null for not-found', function () {
     $svc = app(GoodsService::class);
@@ -25,7 +25,7 @@ test('GoodsService::withGroup returns array', function () {
 test('GoodsService::validatorGoodsStatus throws on null', function () {
     $svc = app(GoodsService::class);
     $svc->validatorGoodsStatus(null);
-})->throws(\TypeError::class); // PHP 8.3 strict type — null not accepted by Goods type hint
+})->throws(TypeError::class); // PHP 8.3 strict type — null not accepted by Goods type hint
 
 test('CarmisService: positive amount queries', function () {
     $svc = app(CarmisService::class);

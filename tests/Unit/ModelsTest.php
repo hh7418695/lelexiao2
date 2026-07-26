@@ -1,15 +1,17 @@
 <?php
 
-use App\Models\GoodsGroup;
-use App\Models\Goods;
+use App\Models\BaseModel;
 use App\Models\Carmis;
 use App\Models\Coupon;
+use App\Models\Emailtpl;
+use App\Models\Goods;
+use App\Models\GoodsGroup;
 use App\Models\Order;
 use App\Models\Pay;
-use App\Models\Emailtpl;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
-uses(\Tests\TestCase::class);
+uses(TestCase::class);
 uses(RefreshDatabase::class);
 
 test('GoodsGroup can be created', function () {
@@ -62,8 +64,8 @@ test('Pay constants are correct', function () {
 });
 
 test('BaseModel constants', function () {
-    expect(\App\Models\BaseModel::STATUS_OPEN)->toBe(1);
-    expect(\App\Models\BaseModel::STATUS_CLOSE)->toBe(0);
+    expect(BaseModel::STATUS_OPEN)->toBe(1);
+    expect(BaseModel::STATUS_CLOSE)->toBe(0);
 });
 
 test('Emailtpl can be created', function () {

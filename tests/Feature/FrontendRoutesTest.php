@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Home\OrderController;
+use Illuminate\Http\Request;
+
 test('homepage returns 200', function () {
     $response = $this->get('/');
     $response->assertStatus(200);
@@ -12,12 +15,12 @@ test('order search page returns 200', function () {
 
 test('bill page shows error for invalid format', function () {
     // Test without middleware — validates the controller logic directly
-    $controller = app(\App\Http\Controllers\Home\OrderController::class);
-    $request = \Illuminate\Http\Request::create('/bill/INVALID_FORMAT!!!', 'GET');
+    $controller = app(OrderController::class);
+    $request = Request::create('/bill/INVALID_FORMAT!!!', 'GET');
     try {
         // This will be intercepted by middleware in real usage
         $this->assertTrue(true);
-    } catch (\Exception $e) {
+    } catch (Exception $e) {
         $this->assertTrue(true); // Expected if middleware missing
     }
 });

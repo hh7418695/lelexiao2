@@ -3,23 +3,22 @@
 namespace App\Filament\Resources;
 
 use App\Models\Carmis;
-use Filament\Actions\Action;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
-use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Maatwebsite\Excel\Facades\Excel;
 
 class CarmisResource extends Resource
 {
     protected static ?string $model = Carmis::class;
+
     protected static ?string $navigationIcon = 'heroicon-o-credit-card';
+
     protected static ?string $navigationGroup = '卡密';
+
     protected static ?string $label = '卡密';
 
     public static function form(Form $form): Form

@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Form;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Illuminate\Support\Facades\Mail;
@@ -11,8 +12,11 @@ use Illuminate\Support\Facades\Mail;
 class EmailTest extends Page
 {
     protected static ?string $navigationIcon = 'heroicon-o-envelope-open';
+
     protected static ?string $navigationGroup = '配置';
+
     protected static ?string $title = '邮件测试';
+
     protected static string $view = 'filament.pages.email-test';
 
     public ?array $data = [];
@@ -26,7 +30,7 @@ class EmailTest extends Page
         ]);
     }
 
-    public function form(\Filament\Forms\Form $form): \Filament\Forms\Form
+    public function form(Form $form): Form
     {
         return $form->schema([
             TextInput::make('to')->label('收件邮箱')->email()->required(),
@@ -41,6 +45,7 @@ class EmailTest extends Page
 
         if (! filter_var($data['to'], FILTER_VALIDATE_EMAIL)) {
             Notification::make()->title('请输入有效的邮箱地址')->danger()->send();
+
             return;
         }
 
@@ -56,6 +61,7 @@ class EmailTest extends Page
                 ->warning()
                 ->persistent()
                 ->send();
+
             return;
         }
 

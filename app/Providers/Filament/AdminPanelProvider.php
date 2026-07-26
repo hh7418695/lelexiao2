@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Dashboard;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -43,11 +44,10 @@ class AdminPanelProvider extends PanelProvider
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->pages([
-                \App\Filament\Pages\Dashboard::class,
+                Dashboard::class,
             ])
-            ->widgets([
-                \App\Filament\Widgets\DashboardStats::class,
-            ])
+            // Widget 由 discoverWidgets 自动注册，展示顺序由 Dashboard::getWidgets() 控制，
+            // 无需再显式 ->widgets()，否则会重复注册
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

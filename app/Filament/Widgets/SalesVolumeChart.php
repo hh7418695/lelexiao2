@@ -9,6 +9,7 @@ use Illuminate\Support\Carbon;
 class SalesVolumeChart extends ChartWidget
 {
     protected static ?string $heading = '近 7 日销售笔数';
+
     protected static ?int $sort = 3;
 
     protected function getType(): string
@@ -19,9 +20,25 @@ class SalesVolumeChart extends ChartWidget
     protected function getData(): array
     {
         $days = collect(range(6, 0))->map(fn ($i) => Carbon::today()->subDays($i));
+        $start = Carbon::today()->subDays(6);
 
-        $completed = $days->map(fn ($d) => Order::whereDate('created_at', $d)->where('status', Order::STATUS_COMPLETED)->count());
-        $failed = $days->map(fn ($d) => Order::whereDate('created_at', $d)->whereIn('status', [Order::STATUS_FAILURE, Order::STATUS_EXPIRED])->count());
+        // 单条聚合按天分组，避免逐天 N 次往返
+        $completedByDay = Order::query()
+            ->where('status', Order::STATUS_COMPLETED)
+            ->where('created_at', '>=', $start)
+            ->selectRaw('DATE(created_at) as d, COUNT(*) as cnt')
+            ->groupBy('d')
+            ->pluck('cnt', 'd');
+
+        $failedByDay = Order::query()
+            ->whereIn('status', [Order::STATUS_FAILURE, Order::STATUS_EXPIRED])
+            ->where('created_at', '>=', $start)
+            ->selectRaw('DATE(created_at) as d, COUNT(*) as cnt')
+            ->groupBy('d')
+            ->pluck('cnt', 'd');
+
+        $completed = $days->map(fn ($d) => (int) ($completedByDay[$d->toDateString()] ?? 0));
+        $failed = $days->map(fn ($d) => (int) ($failedByDay[$d->toDateString()] ?? 0));
 
         return [
             'datasets' => [

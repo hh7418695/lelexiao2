@@ -3,8 +3,8 @@
 namespace App\Filament\Pages;
 
 use App\Filament\Widgets\DashboardStats;
-use App\Filament\Widgets\RevenueChart;
 use App\Filament\Widgets\OrderStatusChart;
+use App\Filament\Widgets\RevenueChart;
 use App\Filament\Widgets\SalesVolumeChart;
 use Filament\Pages\Dashboard as BaseDashboard;
 

@@ -3,9 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\GoodsResource\Pages;
-use App\Models\Carmis;
 use App\Models\Goods;
-use App\Models\GoodsGroup;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
@@ -22,8 +20,11 @@ use Filament\Tables\Table;
 class GoodsResource extends Resource
 {
     protected static ?string $model = Goods::class;
+
     protected static ?string $navigationIcon = 'heroicon-o-shopping-bag';
+
     protected static ?string $navigationGroup = '商品';
+
     protected static ?string $label = '商品管理';
 
     public static function form(Form $form): Form

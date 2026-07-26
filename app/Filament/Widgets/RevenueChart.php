@@ -5,12 +5,13 @@ namespace App\Filament\Widgets;
 use App\Models\Order;
 use Filament\Widgets\ChartWidget;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\DB;
 
 class RevenueChart extends ChartWidget
 {
     protected static ?string $heading = '近 7 日营收趋势';
+
     protected static ?int $sort = 1;
+
     protected int|string|array $columnSpan = 'full';
 
     protected function getType(): string
@@ -21,16 +22,24 @@ class RevenueChart extends ChartWidget
     protected function getData(): array
     {
         $days = collect(range(6, 0))->map(fn ($i) => Carbon::today()->subDays($i));
+        $start = Carbon::today()->subDays(6);
 
-        $revenue = $days->map(function ($day) {
-            return (float) Order::whereDate('created_at', $day)
-                ->where('status', Order::STATUS_COMPLETED)
-                ->sum('actual_price');
-        });
+        // 单条聚合查询按天分组，避免逐天 N 次往返
+        $revenueByDay = Order::query()
+            ->where('status', Order::STATUS_COMPLETED)
+            ->where('created_at', '>=', $start)
+            ->selectRaw('DATE(created_at) as d, SUM(actual_price) as total')
+            ->groupBy('d')
+            ->pluck('total', 'd');
 
-        $orders = $days->map(function ($day) {
-            return Order::whereDate('created_at', $day)->count();
-        });
+        $ordersByDay = Order::query()
+            ->where('created_at', '>=', $start)
+            ->selectRaw('DATE(created_at) as d, COUNT(*) as cnt')
+            ->groupBy('d')
+            ->pluck('cnt', 'd');
+
+        $revenue = $days->map(fn ($d) => (float) ($revenueByDay[$d->toDateString()] ?? 0));
+        $orders = $days->map(fn ($d) => (int) ($ordersByDay[$d->toDateString()] ?? 0));
 
         return [
             'datasets' => [

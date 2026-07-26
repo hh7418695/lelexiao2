@@ -8,6 +8,7 @@ use Filament\Widgets\ChartWidget;
 class OrderStatusChart extends ChartWidget
 {
     protected static ?string $heading = '订单状态分布';
+
     protected static ?int $sort = 2;
 
     protected function getType(): string
@@ -21,35 +22,32 @@ class OrderStatusChart extends ChartWidget
             ->groupBy('status')
             ->pluck('count', 'status');
 
-        $map = Order::getStatusMap();
+        // 状态 → 颜色；遍历 getStatusMap() 动态生成，避免手工枚举漏项（如 PROCESSING）
+        $colors = [
+            Order::STATUS_WAIT_PAY => '#fbbf24',   // 待支付 - amber
+            Order::STATUS_PENDING => '#60a5fa',    // 待处理 - blue
+            Order::STATUS_PROCESSING => '#a78bfa', // 处理中 - violet
+            Order::STATUS_COMPLETED => '#4ade80',  // 已完成 - green
+            Order::STATUS_FAILURE => '#f87171',    // 失败 - red
+            Order::STATUS_ABNORMAL => '#fb923c',   // 异常 - orange
+            Order::STATUS_EXPIRED => '#9ca3af',    // 过期 - gray
+        ];
+
+        $data = [];
+        $labels = [];
+        $backgroundColor = [];
+        foreach (Order::getStatusMap() as $status => $label) {
+            $labels[] = $label;
+            $data[] = $statuses[$status] ?? 0;
+            $backgroundColor[] = $colors[$status] ?? '#9ca3af';
+        }
 
         return [
             'datasets' => [[
-                'data' => [
-                    $statuses[Order::STATUS_WAIT_PAY] ?? 0,
-                    $statuses[Order::STATUS_PENDING] ?? 0,
-                    $statuses[Order::STATUS_COMPLETED] ?? 0,
-                    $statuses[Order::STATUS_FAILURE] ?? 0,
-                    $statuses[Order::STATUS_ABNORMAL] ?? 0,
-                    $statuses[Order::STATUS_EXPIRED] ?? 0,
-                ],
-                'backgroundColor' => [
-                    '#fbbf24', // 待支付 - amber
-                    '#60a5fa', // 待处理 - blue
-                    '#4ade80', // 已完成 - green
-                    '#f87171', // 失败 - red
-                    '#fb923c', // 异常 - orange
-                    '#9ca3af', // 过期 - gray
-                ],
+                'data' => $data,
+                'backgroundColor' => $backgroundColor,
             ]],
-            'labels' => [
-                $map[Order::STATUS_WAIT_PAY] ?? '待支付',
-                $map[Order::STATUS_PENDING] ?? '待处理',
-                $map[Order::STATUS_COMPLETED] ?? '已完成',
-                $map[Order::STATUS_FAILURE] ?? '失败',
-                $map[Order::STATUS_ABNORMAL] ?? '异常',
-                $map[Order::STATUS_EXPIRED] ?? '过期',
-            ],
+            'labels' => $labels,
         ];
     }
 }

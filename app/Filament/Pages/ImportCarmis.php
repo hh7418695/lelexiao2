@@ -3,8 +3,11 @@
 namespace App\Filament\Pages;
 
 use App\Models\Carmis;
+use App\Models\Goods;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Toggle;
+use Filament\Forms\Form;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Illuminate\Support\Facades\DB;
@@ -12,8 +15,11 @@ use Illuminate\Support\Facades\DB;
 class ImportCarmis extends Page
 {
     protected static ?string $navigationIcon = 'heroicon-o-arrow-up-on-square';
+
     protected static ?string $navigationGroup = '卡密';
+
     protected static ?string $title = '导入卡密';
+
     protected static string $view = 'filament.pages.import-carmis';
 
     private const MAX_IMPORT = 10000;
@@ -25,15 +31,15 @@ class ImportCarmis extends Page
         $this->form->fill(['goods_id' => null, 'is_loop' => false]);
     }
 
-    public function form(\Filament\Forms\Form $form): \Filament\Forms\Form
+    public function form(Form $form): Form
     {
         return $form->schema([
             Select::make('goods_id')
                 ->label('所属商品')
-                ->options(fn () => \App\Models\Goods::query()->pluck('gd_name', 'id'))
+                ->options(fn () => Goods::query()->pluck('gd_name', 'id'))
                 ->searchable()
                 ->required(),
-            \Filament\Forms\Components\Toggle::make('is_loop')->label('循环卡密'),
+            Toggle::make('is_loop')->label('循环卡密'),
             Textarea::make('carmis_text')
                 ->label('卡密列表')
                 ->helperText('每行一个卡密，单次最多导入 '.self::MAX_IMPORT.' 条')
@@ -51,6 +57,7 @@ class ImportCarmis extends Page
 
         if (empty($lines)) {
             Notification::make()->title('请输入卡密内容')->danger()->send();
+
             return;
         }
 
@@ -59,6 +66,7 @@ class ImportCarmis extends Page
                 ->title('单次最多导入 '.self::MAX_IMPORT.' 条，当前 '.count($lines).' 条')
                 ->danger()
                 ->send();
+
             return;
         }
 

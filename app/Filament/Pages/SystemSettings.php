@@ -2,10 +2,8 @@
 
 namespace App\Filament\Pages;
 
-use App\Models\BaseModel;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
-use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Tabs;
 use Filament\Forms\Components\Textarea;
@@ -18,8 +16,11 @@ use Filament\Pages\Page;
 class SystemSettings extends Page
 {
     protected static ?string $navigationIcon = 'heroicon-o-cog';
+
     protected static ?string $navigationGroup = '配置';
+
     protected static ?string $title = '系统设置';
+
     protected static string $view = 'filament.pages.system-settings';
 
     public ?array $data = [];

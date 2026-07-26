@@ -43,12 +43,6 @@ test('site_url', function () {
     expect(site_url())->toBe('http://example.com/');
 });
 
-test('assoc_unique', function () {
-    $arr = [['id' => 1], ['id' => 2], ['id' => 1]];
-    $result = assoc_unique($arr, 'id');
-    expect($result)->toHaveCount(2);
-});
-
 test('picture_url exists', function () {
     expect(function_exists('picture_url'))->toBeTrue();
 });

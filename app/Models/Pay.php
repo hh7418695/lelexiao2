@@ -15,9 +15,9 @@ class Pay extends BaseModel
         'is_open' => 'boolean',
         'pay_method' => 'integer',
         'pay_client' => 'integer',
-        // 商户凭据静态加密（读取透明解密，网关代码无需改动）。
+        // 商户密钥静态加密（读取透明解密，网关代码无需改动）。
+        // 仅加密 text 类型的密钥字段，避免 varchar 截断；merchant_id 保持明文。
         // 使用容错 cast：兼容 install.sql 明文种子与历史明文，逐步加密，避免部署即崩。
-        'merchant_id' => EncryptedOrPlain::class,
         'merchant_key' => EncryptedOrPlain::class,
         'merchant_pem' => EncryptedOrPlain::class,
         'merchant_cert' => EncryptedOrPlain::class,

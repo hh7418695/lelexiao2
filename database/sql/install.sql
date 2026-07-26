@@ -228,7 +228,7 @@ CREATE TABLE `carmis` (
   `updated_at` timestamp NULL DEFAULT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
-  KEY `idx_goods_id` (`goods_id`) USING BTREE
+  KEY `carmis_goods_id_status_index` (`goods_id`, `status`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8_unicode_ci COMMENT='卡密表';
 
 -- ----------------------------
@@ -396,7 +396,15 @@ CREATE TABLE `migrations` (
 -- ----------------------------
 -- Records of migrations
 -- ----------------------------
+-- 与迁移基线保持一致：install.sql 已包含迁移后的完整结构，
+-- 记录所有迁移为已执行，使全新安装后 `php artisan migrate` 成为干净的 no-op。
 BEGIN;
+INSERT INTO `migrations` (`migration`, `batch`) VALUES
+('0001_01_01_000000_create_users_table', 1),
+('2025_01_01_000001_create_business_tables', 1),
+('2026_07_26_000001_add_carmis_goods_status_index', 1),
+('2026_07_26_000002_encrypt_pay_credentials', 1),
+('2026_07_26_000003_add_wechat_v3_cert_fields', 1);
 COMMIT;
 
 -- ----------------------------
@@ -449,7 +457,7 @@ CREATE TABLE `pays` (
   `pay_check` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '支付标识',
   `pay_method` tinyint(1) NOT NULL COMMENT '支付方式 1跳转 2扫码',
   `pay_client` tinyint(1) NOT NULL DEFAULT '1' COMMENT '支付场景：1电脑pc 2手机 3全部',
-  `merchant_id` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT '商户 ID',
+  `merchant_id` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '商户 ID',
   `merchant_key` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT '商户 KEY',
   `merchant_pem` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '商户密钥',
   `pay_handleroute` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '支付处理路由',

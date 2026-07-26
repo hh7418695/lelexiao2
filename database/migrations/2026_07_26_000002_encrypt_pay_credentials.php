@@ -1,24 +1,17 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** 需加密的支付凭据字段 */
-    private const FIELDS = ['merchant_id', 'merchant_key', 'merchant_pem'];
+    /** 需加密的密钥字段（均为 text 类型，避免 varchar 截断；merchant_id 保持明文） */
+    private const FIELDS = ['merchant_key', 'merchant_pem'];
 
     public function up(): void
     {
-        // 加密后的密文远长于 200 字符，merchant_id 原为 varchar(200)，加宽为 text
-        Schema::table('pays', function (Blueprint $table) {
-            $table->text('merchant_id')->nullable()->change();
-        });
-
-        // 将存量明文凭据就地加密；对已加密值幂等跳过
+        // 将存量明文密钥就地加密；对已加密值幂等跳过
         foreach (DB::table('pays')->get() as $row) {
             $update = [];
             foreach (self::FIELDS as $field) {
@@ -61,9 +54,5 @@ return new class extends Migration
                 DB::table('pays')->where('id', $row->id)->update($update);
             }
         }
-
-        Schema::table('pays', function (Blueprint $table) {
-            $table->string('merchant_id', 200)->nullable()->change();
-        });
     }
 };

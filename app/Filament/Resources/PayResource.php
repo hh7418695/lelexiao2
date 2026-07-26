@@ -12,6 +12,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Support\Facades\Schema;
 
 class PayResource extends Resource
 {
@@ -25,7 +26,7 @@ class PayResource extends Resource
 
     public static function form(Form $form): Form
     {
-        return $form->schema([
+        $fields = [
             TextInput::make('pay_name')->label('支付名称')->required(),
             TextInput::make('pay_check')->label('支付标识')->required(),
             Select::make('pay_method')->label('支付方式')->options([1 => '跳转', 2 => '扫码'])->required(),
@@ -33,17 +34,25 @@ class PayResource extends Resource
             TextInput::make('merchant_id')->label('商户ID'),
             Textarea::make('merchant_key')->label('商户KEY'),
             Textarea::make('merchant_pem')->label('商户密钥')->required(),
-            Textarea::make('merchant_cert')
+        ];
+
+        // 微信 v3 证书字段仅在数据库已具备对应列时展示，
+        // 避免未执行迁移的存量部署因写入不存在的列而报错
+        if (Schema::hasColumn('pays', 'merchant_cert')) {
+            $fields[] = Textarea::make('merchant_cert')
                 ->label('商户证书 apiclient_cert.pem（仅微信 v3）')
                 ->helperText('粘贴证书 PEM 内容，其它支付通道留空')
-                ->rows(4),
-            Textarea::make('merchant_private_key')
+                ->rows(4);
+            $fields[] = Textarea::make('merchant_private_key')
                 ->label('商户私钥 apiclient_key.pem（仅微信 v3）')
                 ->helperText('粘贴私钥 PEM 内容，其它支付通道留空')
-                ->rows(4),
-            TextInput::make('pay_handleroute')->label('处理路由')->required(),
-            Toggle::make('is_open')->label('启用')->default(true),
-        ]);
+                ->rows(4);
+        }
+
+        $fields[] = TextInput::make('pay_handleroute')->label('处理路由')->required();
+        $fields[] = Toggle::make('is_open')->label('启用')->default(true);
+
+        return $form->schema($fields);
     }
 
     public static function table(Table $table): Table

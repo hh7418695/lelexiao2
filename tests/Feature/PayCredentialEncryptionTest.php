@@ -20,9 +20,9 @@ test('pay credentials are encrypted at rest and decrypted on read', function () 
         'is_open' => 1,
     ]);
 
-    // 落库为密文
+    // 密钥字段落库为密文（merchant_id 保持明文，避免 varchar 截断）
     $raw = DB::table('pays')->where('id', $pay->id)->first();
-    expect($raw->merchant_id)->not->toBe('secret-id');
+    expect($raw->merchant_id)->toBe('secret-id');
     expect($raw->merchant_key)->not->toBe('secret-key');
     expect($raw->merchant_pem)->not->toBe('secret-pem');
 

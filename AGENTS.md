@@ -25,3 +25,6 @@ Recent history uses short, imperative commit subjects, sometimes in Chinese. Kee
 
 ## Security & Configuration Tips
 Do not commit real secrets in `.env`. Start from `.env.example`, and document any new environment variables in the PR. The admin panel is served by Filament at `/admin`; treat credential, payment, and webhook changes as security-sensitive and verify them before merge. The payment test route (`pay/test/alipay-success/{orderSN}`) is only registered when `app.debug` is true — never enable debug in production.
+
+## Change Log & Critical Invariants (read before touching payments/DB)
+A running log of substantive changes lives under `docs/`. Before modifying payment gateways, order completion, the `Pay` model/credentials, or the database schema, **read [docs/重构日志-支付安全与稳定性-2026-07-26.md](docs/重构日志-支付安全与稳定性-2026-07-26.md)** — its top section lists invariants that must not be broken (callback signature verification, order-completion locking/idempotency, the fault-tolerant credential encryption cast, and the install.sql-based deployment model where existing installs cannot run `php artisan migrate`). Append a new dated log file under `docs/` for each future round of work.
